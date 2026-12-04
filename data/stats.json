@@ -1,29 +1,29 @@
 {
-  "generatedAt": "2026-12-03T09:00:03Z",
+  "generatedAt": "2026-12-04T09:00:05Z",
   "tzOffsetMinutes": 60,
   "claude": {
     "tool": "claude",
     "overview": {
-      "sessions": 1697,
-      "messages": 1255117,
-      "totalTokens": 1324039261,
+      "sessions": 1698,
+      "messages": 1257201,
+      "totalTokens": 1325181760,
       "activeDays": 212,
       "peakHour": 10,
       "favoriteModel": "claude-opus-5-5",
       "firstSessionDate": "2026-05-04T08:24:50.499Z",
-      "lastSessionDate": "2026-12-03T07:57:32.500Z",
+      "lastSessionDate": "2026-12-03T10:22:44.494Z",
       "currentStreak": 53,
       "longestStreak": 84
     },
     "models": [
       {
         "model": "claude-opus-5-5",
-        "in": 1518803,
-        "out": 464893452,
-        "cacheRead": 90712393226,
-        "cacheCreation": 2550701051,
-        "total": 466412255,
-        "pct": 35.2
+        "in": 1521714,
+        "out": 466000706,
+        "cacheRead": 90914272576,
+        "cacheCreation": 2557247842,
+        "total": 467522420,
+        "pct": 35.3
       },
       {
         "model": "claude-opus-4-8",
@@ -32,7 +32,7 @@
         "cacheRead": 33667685991,
         "cacheCreation": 1084333825,
         "total": 277527824,
-        "pct": 21.0
+        "pct": 20.9
       },
       {
         "model": "claude-opus-5",
@@ -45,11 +45,11 @@
       },
       {
         "model": "claude-sonnet-5-5",
-        "in": 234712,
-        "out": 102458232,
-        "cacheRead": 17295966603,
-        "cacheCreation": 994765499,
-        "total": 102692944,
+        "in": 234760,
+        "out": 102490518,
+        "cacheRead": 17298353069,
+        "cacheCreation": 995181677,
+        "total": 102725278,
         "pct": 7.8
       },
       {
@@ -2029,13 +2029,13 @@
       },
       {
         "date": "2026-09-22",
-        "tokens": 27082205,
+        "tokens": 27110759,
         "byModel": {
-          "claude-opus-5-5": 24676821,
+          "claude-opus-5-5": 24705375,
           "claude-sonnet-5": 1620143,
           "claude-opus-5": 785241
         },
-        "messages": 37290,
+        "messages": 37319,
         "sessions": 4,
         "subTokens": 3222518,
         "subMessages": 12389,
@@ -2216,12 +2216,12 @@
       },
       {
         "date": "2026-10-06",
-        "tokens": 24491658,
+        "tokens": 24523992,
         "byModel": {
           "claude-opus-5-5": 3599559,
-          "claude-sonnet-5-5": 20892099
+          "claude-sonnet-5-5": 20924433
         },
-        "messages": 28179,
+        "messages": 28220,
         "sessions": 22,
         "subTokens": 868564,
         "subMessages": 2741,
@@ -2765,12 +2765,12 @@
       },
       {
         "date": "2026-11-18",
-        "tokens": 25532949,
+        "tokens": 26458361,
         "byModel": {
-          "claude-opus-5-5": 25133130,
+          "claude-opus-5-5": 26058542,
           "claude-sonnet-5-5": 399819
         },
-        "messages": 34930,
+        "messages": 36609,
         "sessions": 10,
         "subTokens": 1682188,
         "subMessages": 1823,
@@ -2924,11 +2924,11 @@
       },
       {
         "date": "2026-11-30",
-        "tokens": 9514684,
+        "tokens": 9542637,
         "byModel": {
-          "claude-opus-5-5": 9514684
+          "claude-opus-5-5": 9542637
         },
-        "messages": 11540,
+        "messages": 11617,
         "sessions": 14,
         "subTokens": 0,
         "subMessages": 0,
@@ -2962,13 +2962,13 @@
       },
       {
         "date": "2026-12-03",
-        "tokens": 1723050,
+        "tokens": 1851296,
         "byModel": {
-          "claude-opus-5-5": 1348942,
+          "claude-opus-5-5": 1477188,
           "claude-sonnet-5-5": 374108
         },
-        "messages": 2392,
-        "sessions": 6,
+        "messages": 2650,
+        "sessions": 7,
         "subTokens": 469129,
         "subMessages": 547,
         "subSessions": 14
@@ -2980,7 +2980,7 @@
       "8": 61,
       "9": 81,
       "10": 112,
-      "11": 66,
+      "11": 67,
       "12": 48,
       "13": 36,
       "14": 62,
