@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T09:00:05Z",
+  "generatedAt": "2026-12-05T09:00:05Z",
   "tzOffsetMinutes": 60,
   "claude": {
     "tool": "claude",
@@ -12,7 +12,7 @@
       "favoriteModel": "claude-opus-5-5",
       "firstSessionDate": "2026-05-04T08:24:50.499Z",
       "lastSessionDate": "2026-12-03T10:22:44.494Z",
-      "currentStreak": 53,
+      "currentStreak": 0,
       "longestStreak": 84
     },
     "models": [
