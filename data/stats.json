@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-11T09:00:05Z",
+  "generatedAt": "2026-12-12T09:00:05Z",
   "tzOffsetMinutes": 60,
   "claude": {
     "tool": "claude",
     "overview": {
       "sessions": 1965,
-      "messages": 1356464,
-      "totalTokens": 1390249634,
+      "messages": 1356824,
+      "totalTokens": 1390375431,
       "activeDays": 219,
       "peakHour": 10,
       "favoriteModel": "claude-opus-5-5",
@@ -22,7 +22,7 @@
         "out": 529188147,
         "cacheRead": 100644327844,
         "cacheCreation": 2867204663,
-        "total": 530843518,
+        "total": 530969315,
         "pct": 38.2
       },
       {
@@ -3012,12 +3012,12 @@
       },
       {
         "date": "2026-12-08",
-        "tokens": 17892996,
+        "tokens": 18018228,
         "byModel": {
-          "claude-opus-5-5": 17507603,
+          "claude-opus-5-5": 17632835,
           "claude-sonnet-5-5": 385393
         },
-        "messages": 31351,
+        "messages": 31704,
         "sessions": 46,
         "subTokens": 489157,
         "subMessages": 575,
@@ -3038,12 +3038,12 @@
       },
       {
         "date": "2026-12-10",
-        "tokens": 457855,
+        "tokens": 458420,
         "byModel": {
-          "claude-opus-5-5": 214603,
+          "claude-opus-5-5": 215168,
           "claude-sonnet-5-5": 243252
         },
-        "messages": 285,
+        "messages": 292,
         "sessions": 3,
         "subTokens": 320323,
         "subMessages": 486,
