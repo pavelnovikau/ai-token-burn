@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-22T09:00:05Z",
+  "generatedAt": "2026-12-23T09:00:05Z",
   "tzOffsetMinutes": 60,
   "claude": {
     "tool": "claude",
     "overview": {
-      "sessions": 2069,
-      "messages": 1419670,
-      "totalTokens": 1446793839,
-      "activeDays": 229,
+      "sessions": 2081,
+      "messages": 1425686,
+      "totalTokens": 1453195138,
+      "activeDays": 230,
       "peakHour": 10,
       "favoriteModel": "claude-opus-5-5",
       "firstSessionDate": "2026-05-04T08:24:50.499Z",
-      "lastSessionDate": "2026-12-22T08:41:34.129Z",
-      "currentStreak": 2,
+      "lastSessionDate": "2026-12-23T08:56:15.367Z",
+      "currentStreak": 3,
       "longestStreak": 84
     },
     "models": [
@@ -23,7 +23,7 @@
         "cacheRead": 100644327844,
         "cacheCreation": 2867204663,
         "total": 571932509,
-        "pct": 39.5
+        "pct": 39.4
       },
       {
         "model": "claude-opus-4-8",
@@ -32,7 +32,7 @@
         "cacheRead": 33667685991,
         "cacheCreation": 1084333825,
         "total": 277527824,
-        "pct": 19.2
+        "pct": 19.1
       },
       {
         "model": "claude-opus-5",
@@ -41,7 +41,7 @@
         "cacheRead": 72373471553,
         "cacheCreation": 1552188281,
         "total": 220889183,
-        "pct": 15.3
+        "pct": 15.2
       },
       {
         "model": "claude-sonnet-5-5",
@@ -49,7 +49,7 @@
         "out": 104234266,
         "cacheRead": 17479984538,
         "cacheCreation": 1018812354,
-        "total": 104581567,
+        "total": 104581573,
         "pct": 7.2
       },
       {
@@ -68,7 +68,7 @@
         "cacheRead": 5406403185,
         "cacheCreation": 544658458,
         "total": 64643698,
-        "pct": 4.5
+        "pct": 4.4
       },
       {
         "model": "claude-sonnet-5",
@@ -107,6 +107,15 @@
         "pct": 0.8
       },
       {
+        "model": "claude-opus-5-6",
+        "in": 10920,
+        "out": 8027078,
+        "cacheRead": 772065335,
+        "cacheCreation": 86543145,
+        "total": 8037998,
+        "pct": 0.6
+      },
+      {
         "model": "claude-fable-5-1",
         "in": 88252,
         "out": 6332073,
@@ -116,13 +125,13 @@
         "pct": 0.4
       },
       {
-        "model": "claude-opus-5-6",
-        "in": 3862,
-        "out": 2821442,
-        "cacheRead": 269498197,
-        "cacheCreation": 33877699,
-        "total": 2825304,
-        "pct": 0.2
+        "model": "claude-sonnet-5-6",
+        "in": 466,
+        "out": 1188133,
+        "cacheRead": 26767174,
+        "cacheCreation": 2577465,
+        "total": 1188599,
+        "pct": 0.1
       },
       {
         "model": "claude-haiku-4-5-20251001",
@@ -3086,12 +3095,12 @@
       },
       {
         "date": "2026-12-13",
-        "tokens": 10069737,
+        "tokens": 10352833,
         "byModel": {
           "claude-opus-5-5": 9063770,
-          "claude-opus-5-6": 1005967
+          "claude-opus-5-6": 1289063
         },
-        "messages": 13801,
+        "messages": 14356,
         "sessions": 22,
         "subTokens": 0,
         "subMessages": 0,
@@ -3188,12 +3197,26 @@
       },
       {
         "date": "2026-12-22",
-        "tokens": 1034904,
+        "tokens": 6220026,
         "byModel": {
-          "claude-opus-5-6": 1034904
+          "claude-opus-5-6": 5031421,
+          "claude-sonnet-5-6": 1188599,
+          "claude-sonnet-5-5": 6
         },
-        "messages": 1050,
-        "sessions": 2,
+        "messages": 5271,
+        "sessions": 11,
+        "subTokens": 0,
+        "subMessages": 0,
+        "subSessions": 0
+      },
+      {
+        "date": "2026-12-23",
+        "tokens": 933081,
+        "byModel": {
+          "claude-opus-5-6": 933081
+        },
+        "messages": 1240,
+        "sessions": 3,
         "subTokens": 0,
         "subMessages": 0,
         "subSessions": 0
@@ -3203,10 +3226,10 @@
       "0": 66,
       "7": 83,
       "8": 79,
-      "9": 95,
-      "10": 133,
-      "11": 86,
-      "12": 61,
+      "9": 96,
+      "10": 134,
+      "11": 87,
+      "12": 64,
       "13": 61,
       "14": 67,
       "15": 54,
@@ -3214,12 +3237,12 @@
       "17": 61,
       "18": 80,
       "19": 59,
-      "20": 86,
+      "20": 87,
       "21": 94,
       "22": 87,
-      "6": 49,
-      "5": 18,
-      "23": 94,
+      "6": 50,
+      "5": 19,
+      "23": 97,
       "1": 61,
       "2": 63,
       "3": 56,
