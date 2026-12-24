@@ -533,7 +533,7 @@ def render_svg(combined: dict, theme: dict, today: date) -> str:
              10.5, t["faint"])
     )
     parts.append(
-        _txt(W - P, fy, "interactive dashboard → turbokach.github.io/ai-token-burn",
+        _txt(W - P, fy, "interactive dashboard → ai.novikau.com",
              10.5, t["faint"], anchor="end")
     )
 

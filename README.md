@@ -129,4 +129,4 @@ above at your new `<id>`.
 - [x] Static hero SVG (combined Claude + Codex: tiles + burn heatmap + split bar), light/dark
 - [x] GitHub Pages dashboard: tabs (Claude ⇄ Codex) + All/30d/7d + Overview/Models + subagent toggle
 - [x] launchd job: daily `collect.py` → `render_hero.py` → commit + push
-- [Live dashboard →](https://turbokach.github.io/ai-token-burn/)
+- [Live dashboard →](https://ai.novikau.com)
