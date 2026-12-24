@@ -1,56 +1,65 @@
 {
-  "generatedAt": "2026-12-24T09:00:05Z",
+  "generatedAt": "2026-12-24T09:21:30Z",
   "tzOffsetMinutes": 60,
   "claude": {
     "tool": "claude",
     "overview": {
-      "sessions": 2090,
-      "messages": 1437343,
-      "totalTokens": 1463807267,
-      "activeDays": 230,
+      "sessions": 3483,
+      "messages": 2147080,
+      "totalTokens": 2020899245,
+      "activeDays": 233,
       "peakHour": 10,
       "favoriteModel": "claude-opus-5-5",
       "firstSessionDate": "2026-05-04T08:24:50.499Z",
-      "lastSessionDate": "2026-12-23T17:37:50.024Z",
-      "currentStreak": 3,
+      "lastSessionDate": "2026-12-24T04:00:08.207Z",
+      "currentStreak": 74,
       "longestStreak": 84
     },
     "models": [
       {
         "model": "claude-opus-5-5",
-        "in": 1955827,
-        "out": 534556811,
-        "cacheRead": 100644327844,
-        "cacheCreation": 2867204663,
-        "total": 571932509,
-        "pct": 39.1
+        "in": 4159054,
+        "out": 1002203611,
+        "cacheRead": 175962819562,
+        "cacheCreation": 5506221718,
+        "total": 1008790222,
+        "pct": 49.9
       },
       {
         "model": "claude-opus-4-8",
-        "in": 76910289,
-        "out": 198532919,
-        "cacheRead": 33667685991,
-        "cacheCreation": 1084333825,
-        "total": 277527824,
-        "pct": 19.0
+        "in": 76910299,
+        "out": 198552245,
+        "cacheRead": 33668056478,
+        "cacheCreation": 1084353437,
+        "total": 277547160,
+        "pct": 13.7
       },
       {
         "model": "claude-opus-5",
-        "in": 827620,
-        "out": 203063544,
-        "cacheRead": 72373471553,
-        "cacheCreation": 1552188281,
-        "total": 220889183,
-        "pct": 15.1
+        "in": 843264,
+        "out": 211175514,
+        "cacheRead": 74807937432,
+        "cacheCreation": 1605788515,
+        "total": 229016797,
+        "pct": 11.3
       },
       {
         "model": "claude-sonnet-5-5",
-        "in": 237788,
-        "out": 104234266,
-        "cacheRead": 17479984538,
-        "cacheCreation": 1018812354,
-        "total": 104581573,
-        "pct": 7.1
+        "in": 304718,
+        "out": 134271141,
+        "cacheRead": 22497664736,
+        "cacheCreation": 1186330494,
+        "total": 134685378,
+        "pct": 6.7
+      },
+      {
+        "model": "claude-opus-5-6",
+        "in": 96541,
+        "out": 78667202,
+        "cacheRead": 6584659333,
+        "cacheCreation": 817731697,
+        "total": 78763743,
+        "pct": 3.9
       },
       {
         "model": "claude-opus-4-7",
@@ -59,7 +68,7 @@
         "cacheRead": 11173842718,
         "cacheCreation": 700765095,
         "total": 69855203,
-        "pct": 4.8
+        "pct": 3.5
       },
       {
         "model": "claude-sonnet-4-6",
@@ -68,16 +77,16 @@
         "cacheRead": 5406403185,
         "cacheCreation": 544658458,
         "total": 64643698,
-        "pct": 4.4
+        "pct": 3.2
       },
       {
         "model": "claude-sonnet-5",
-        "in": 6573626,
-        "out": 48308815,
-        "cacheRead": 14048459496,
-        "cacheCreation": 792893732,
-        "total": 60533476,
-        "pct": 4.1
+        "in": 6585104,
+        "out": 50942862,
+        "cacheRead": 14815635355,
+        "cacheCreation": 844305302,
+        "total": 63179001,
+        "pct": 3.1
       },
       {
         "model": "claude-fable-5",
@@ -86,16 +95,16 @@
         "cacheRead": 6170045762,
         "cacheCreation": 182818343,
         "total": 40768235,
-        "pct": 2.8
+        "pct": 2.0
       },
       {
-        "model": "claude-opus-5-6",
-        "in": 25490,
-        "out": 18624637,
-        "cacheRead": 1778463172,
-        "cacheCreation": 210439970,
-        "total": 18650127,
-        "pct": 1.3
+        "model": "claude-fable-5-2",
+        "in": 25270,
+        "out": 24886191,
+        "cacheRead": 1815758070,
+        "cacheCreation": 143737141,
+        "total": 24911461,
+        "pct": 1.2
       },
       {
         "model": "glm-5.2",
@@ -104,34 +113,25 @@
         "cacheRead": 92758976,
         "cacheCreation": 0,
         "total": 13841615,
-        "pct": 0.9
-      },
-      {
-        "model": "claude-fable-5-2",
-        "in": 12022,
-        "out": 11496276,
-        "cacheRead": 854457851,
-        "cacheCreation": 64850063,
-        "total": 11508298,
-        "pct": 0.8
+        "pct": 0.7
       },
       {
         "model": "claude-fable-5-1",
-        "in": 88252,
-        "out": 6332073,
-        "cacheRead": 1216783857,
-        "cacheCreation": 57321539,
-        "total": 6404991,
+        "in": 100866,
+        "out": 7509168,
+        "cacheRead": 1466792308,
+        "cacheCreation": 60075072,
+        "total": 7594700,
         "pct": 0.4
       },
       {
         "model": "claude-sonnet-5-6",
-        "in": 466,
-        "out": 1188133,
-        "cacheRead": 26767174,
-        "cacheCreation": 2577465,
-        "total": 1188599,
-        "pct": 0.1
+        "in": 1956,
+        "out": 5316499,
+        "cacheRead": 93342919,
+        "cacheCreation": 12436413,
+        "total": 5318455,
+        "pct": 0.3
       },
       {
         "model": "claude-haiku-4-5-20251001",
@@ -144,11 +144,11 @@
       },
       {
         "model": "claude-haiku-5-5",
-        "in": 1094,
-        "out": 451715,
-        "cacheRead": 32593985,
-        "cacheCreation": 6892627,
-        "total": 452809,
+        "in": 2040,
+        "out": 952410,
+        "cacheRead": 78414109,
+        "cacheCreation": 9844540,
+        "total": 954450,
         "pct": 0.0
       }
     ],
@@ -1469,8 +1469,8 @@
         "date": "2026-08-10",
         "tokens": 5249286,
         "byModel": {
-          "claude-opus-5": 1641366,
           "claude-fable-5": 795661,
+          "claude-opus-5": 1641366,
           "claude-sonnet-5": 2812259
         },
         "messages": 1643,
@@ -1858,8 +1858,8 @@
           "claude-fable-5-1": 564434,
           "claude-haiku-4-5-20251001": 1178
         },
-        "messages": 14924,
-        "sessions": 5,
+        "messages": 14927,
+        "sessions": 6,
         "subTokens": 123624,
         "subMessages": 1698,
         "subSessions": 40
@@ -1996,68 +1996,71 @@
       },
       {
         "date": "2026-09-18",
-        "tokens": 265398,
+        "tokens": 4649620,
         "byModel": {
-          "claude-opus-5": 226228,
-          "claude-sonnet-5": 39170
+          "claude-opus-5": 2925691,
+          "claude-sonnet-5": 534220,
+          "claude-fable-5-1": 1189709
         },
-        "messages": 0,
-        "sessions": 0,
-        "subTokens": 265398,
-        "subMessages": 719,
-        "subSessions": 5
+        "messages": 4360,
+        "sessions": 6,
+        "subTokens": 760448,
+        "subMessages": 2240,
+        "subSessions": 16
       },
       {
         "date": "2026-09-19",
-        "tokens": 10572931,
+        "tokens": 11459009,
         "byModel": {
-          "claude-opus-5": 10572931
+          "claude-opus-5": 10803618,
+          "claude-sonnet-5": 655391
         },
         "messages": 17251,
         "sessions": 3,
-        "subTokens": 0,
-        "subMessages": 0,
-        "subSessions": 0
+        "subTokens": 886078,
+        "subMessages": 2971,
+        "subSessions": 29
       },
       {
         "date": "2026-09-20",
-        "tokens": 2079950,
+        "tokens": 5861924,
         "byModel": {
-          "claude-opus-5": 2079950
+          "claude-opus-5": 5530626,
+          "claude-sonnet-5": 331298
         },
-        "messages": 3967,
-        "sessions": 1,
-        "subTokens": 0,
-        "subMessages": 0,
-        "subSessions": 0
+        "messages": 8490,
+        "sessions": 4,
+        "subTokens": 548386,
+        "subMessages": 1397,
+        "subSessions": 12
       },
       {
         "date": "2026-09-21",
-        "tokens": 3146945,
+        "tokens": 4727655,
         "byModel": {
-          "claude-opus-5": 2812675,
+          "claude-opus-5": 4174618,
           "claude-opus-5-5": 87846,
-          "claude-sonnet-5": 246424
+          "claude-sonnet-5": 465191
         },
-        "messages": 4775,
-        "sessions": 3,
-        "subTokens": 429167,
-        "subMessages": 1669,
-        "subSessions": 14
+        "messages": 5966,
+        "sessions": 5,
+        "subTokens": 1326257,
+        "subMessages": 3977,
+        "subSessions": 34
       },
       {
         "date": "2026-09-22",
-        "tokens": 27358957,
+        "tokens": 27965763,
         "byModel": {
           "claude-opus-5-5": 24953573,
-          "claude-sonnet-5": 1620143,
-          "claude-opus-5": 785241
+          "claude-sonnet-5": 1842104,
+          "claude-opus-5": 1170086
         },
-        "messages": 37838,
+        "messages": 37897,
         "sessions": 4,
-        "subTokens": 3222518,
-        "subMessages": 12389,
-        "subSessions": 152
+        "subTokens": 3829324,
+        "subMessages": 14205,
+        "subSessions": 174
       },
       {
         "date": "2026-09-23",
@@ -2075,13 +2078,13 @@
       },
       {
         "date": "2026-09-24",
-        "tokens": 2955316,
+        "tokens": 2981299,
         "byModel": {
-          "claude-opus-5-5": 1375821,
+          "claude-opus-5-5": 1401804,
           "claude-sonnet-5": 1579495
         },
-        "messages": 0,
-        "sessions": 0,
+        "messages": 74,
+        "sessions": 1,
         "subTokens": 2955316,
         "subMessages": 9056,
         "subSessions": 99
@@ -2101,175 +2104,175 @@
       },
       {
         "date": "2026-09-26",
-        "tokens": 24972965,
+        "tokens": 46561862,
         "byModel": {
-          "claude-opus-5-5": 20057924,
-          "claude-sonnet-5": 1326312,
+          "claude-opus-5-5": 41134226,
+          "claude-sonnet-5": 1838907,
           "claude-sonnet-5-5": 3588729
         },
-        "messages": 46284,
-        "sessions": 3,
-        "subTokens": 3819227,
-        "subMessages": 12371,
-        "subSessions": 127
+        "messages": 96997,
+        "sessions": 6,
+        "subTokens": 4537713,
+        "subMessages": 14617,
+        "subSessions": 143
       },
       {
         "date": "2026-09-27",
-        "tokens": 22096910,
+        "tokens": 22636997,
         "byModel": {
-          "claude-opus-5-5": 20064700,
-          "claude-sonnet-5": 697550,
+          "claude-opus-5-5": 20436053,
+          "claude-sonnet-5": 866284,
           "claude-sonnet-5-5": 1334660
         },
         "messages": 41520,
         "sessions": 3,
-        "subTokens": 938631,
-        "subMessages": 4908,
-        "subSessions": 35
+        "subTokens": 1478718,
+        "subMessages": 6531,
+        "subSessions": 45
       },
       {
         "date": "2026-09-28",
-        "tokens": 8921173,
+        "tokens": 10546362,
         "byModel": {
-          "claude-sonnet-5": 398907,
-          "claude-opus-5-5": 7698419,
+          "claude-sonnet-5": 440636,
+          "claude-opus-5-5": 9281879,
           "claude-sonnet-5-5": 823847
         },
-        "messages": 16340,
-        "sessions": 1,
-        "subTokens": 1963666,
-        "subMessages": 14261,
-        "subSessions": 127
+        "messages": 18522,
+        "sessions": 2,
+        "subTokens": 2409006,
+        "subMessages": 16664,
+        "subSessions": 163
       },
       {
         "date": "2026-09-29",
-        "tokens": 5368814,
+        "tokens": 8018176,
         "byModel": {
-          "claude-sonnet-5-5": 3711121,
-          "claude-opus-5-5": 1657693
+          "claude-sonnet-5-5": 6111545,
+          "claude-opus-5-5": 1906631
         },
         "messages": 297,
         "sessions": 2,
-        "subTokens": 5079628,
-        "subMessages": 19895,
-        "subSessions": 162
+        "subTokens": 7728990,
+        "subMessages": 30950,
+        "subSessions": 218
       },
       {
         "date": "2026-09-30",
-        "tokens": 2610612,
+        "tokens": 2847747,
         "byModel": {
-          "claude-sonnet-5-5": 2045258,
-          "claude-opus-5-5": 565354
+          "claude-sonnet-5-5": 2258770,
+          "claude-opus-5-5": 588977
         },
         "messages": 715,
         "sessions": 5,
-        "subTokens": 2120081,
-        "subMessages": 5489,
-        "subSessions": 46
+        "subTokens": 2357216,
+        "subMessages": 6579,
+        "subSessions": 56
       },
       {
         "date": "2026-10-01",
-        "tokens": 2030327,
+        "tokens": 3718043,
         "byModel": {
-          "claude-sonnet-5-5": 1706602,
-          "claude-opus-5-5": 323725
+          "claude-sonnet-5-5": 2067477,
+          "claude-opus-5-5": 1650566
         },
         "messages": 76,
         "sessions": 4,
-        "subTokens": 1981370,
-        "subMessages": 4363,
-        "subSessions": 49
+        "subTokens": 3669086,
+        "subMessages": 10610,
+        "subSessions": 108
       },
       {
         "date": "2026-10-02",
-        "tokens": 8630167,
+        "tokens": 15011746,
         "byModel": {
-          "claude-sonnet-5-5": 8418923,
-          "claude-opus-5-5": 211244
+          "claude-sonnet-5-5": 14768708,
+          "claude-opus-5-5": 243038
         },
-        "messages": 12328,
-        "sessions": 6,
-        "subTokens": 196293,
-        "subMessages": 1218,
-        "subSessions": 19
+        "messages": 24765,
+        "sessions": 7,
+        "subTokens": 407539,
+        "subMessages": 2318,
+        "subSessions": 31
       },
       {
         "date": "2026-10-03",
-        "tokens": 241554,
+        "tokens": 299683,
         "byModel": {
           "claude-sonnet-5-5": 172399,
-          "claude-opus-5-5": 69155
+          "claude-opus-5-5": 127284
         },
         "messages": 132,
         "sessions": 7,
-        "subTokens": 173348,
-        "subMessages": 869,
-        "subSessions": 16
+        "subTokens": 231477,
+        "subMessages": 1642,
+        "subSessions": 23
       },
       {
         "date": "2026-10-04",
-        "tokens": 5983139,
+        "tokens": 16861169,
         "byModel": {
           "claude-sonnet-5-5": 190725,
-          "claude-opus-5-5": 5792414
+          "claude-opus-5-5": 16670444
         },
-        "messages": 18495,
-        "sessions": 8,
-        "subTokens": 122038,
-        "subMessages": 738,
-        "subSessions": 19
+        "messages": 48118,
+        "sessions": 10,
+        "subTokens": 861094,
+        "subMessages": 4334,
+        "subSessions": 51
       },
       {
         "date": "2026-10-05",
-        "tokens": 17774992,
+        "tokens": 28982314,
         "byModel": {
-          "claude-sonnet-5-5": 17566577,
-          "claude-opus-5-5": 208415
+          "claude-sonnet-5-5": 28457048,
+          "claude-opus-5-5": 525266
         },
-        "messages": 29761,
-        "sessions": 13,
-        "subTokens": 103685,
-        "subMessages": 668,
-        "subSessions": 16
+        "messages": 43780,
+        "sessions": 15,
+        "subTokens": 424595,
+        "subMessages": 2248,
+        "subSessions": 27
       },
       {
         "date": "2026-10-06",
-        "tokens": 24523992,
+        "tokens": 25252944,
         "byModel": {
-          "claude-opus-5-5": 3599559,
-          "claude-sonnet-5-5": 20924433
+          "claude-opus-5-5": 4286924,
+          "claude-sonnet-5-5": 20966020
         },
-        "messages": 28220,
-        "sessions": 22,
-        "subTokens": 868564,
-        "subMessages": 2741,
-        "subSessions": 35
+        "messages": 28245,
+        "sessions": 23,
+        "subTokens": 1594316,
+        "subMessages": 6230,
+        "subSessions": 53
       },
       {
         "date": "2026-10-07",
-        "tokens": 7717348,
+        "tokens": 12101431,
         "byModel": {
-          "claude-sonnet-5-5": 7663873,
-          "claude-opus-5-5": 53475
+          "claude-sonnet-5-5": 11533245,
+          "claude-opus-5-5": 568186
         },
-        "messages": 9702,
-        "sessions": 7,
-        "subTokens": 167908,
-        "subMessages": 719,
-        "subSessions": 14
+        "messages": 12338,
+        "sessions": 9,
+        "subTokens": 1251443,
+        "subMessages": 5735,
+        "subSessions": 60
       },
       {
         "date": "2026-10-08",
-        "tokens": 279132,
+        "tokens": 390713,
         "byModel": {
-          "claude-sonnet-5-5": 227365,
-          "claude-opus-5-5": 51767
+          "claude-sonnet-5-5": 338678,
+          "claude-opus-5-5": 52035
         },
-        "messages": 159,
-        "sessions": 8,
-        "subTokens": 199459,
-        "subMessages": 1562,
-        "subSessions": 23
+        "messages": 163,
+        "sessions": 9,
+        "subTokens": 310772,
+        "subMessages": 2132,
+        "subSessions": 28
       },
       {
         "date": "2026-10-09",
@@ -2299,130 +2302,130 @@
       },
       {
         "date": "2026-10-12",
-        "tokens": 6038628,
+        "tokens": 7411753,
         "byModel": {
-          "claude-opus-5-5": 5119930,
+          "claude-opus-5-5": 6493055,
           "claude-sonnet-5-5": 918698
         },
-        "messages": 10157,
-        "sessions": 23,
-        "subTokens": 1305343,
-        "subMessages": 5899,
-        "subSessions": 58
+        "messages": 12834,
+        "sessions": 26,
+        "subTokens": 1613262,
+        "subMessages": 6883,
+        "subSessions": 65
       },
       {
         "date": "2026-10-13",
-        "tokens": 17898666,
+        "tokens": 20249217,
         "byModel": {
-          "claude-sonnet-5-5": 3584517,
-          "claude-opus-5-5": 14314149
+          "claude-sonnet-5-5": 5817915,
+          "claude-opus-5-5": 14431302
         },
-        "messages": 32054,
-        "sessions": 15,
-        "subTokens": 2027341,
-        "subMessages": 10859,
-        "subSessions": 89
+        "messages": 34808,
+        "sessions": 19,
+        "subTokens": 2144494,
+        "subMessages": 11434,
+        "subSessions": 92
       },
       {
         "date": "2026-10-14",
-        "tokens": 3452412,
+        "tokens": 4635813,
         "byModel": {
           "claude-sonnet-5-5": 473327,
-          "claude-opus-5-5": 2979085
+          "claude-opus-5-5": 4162486
         },
-        "messages": 2138,
-        "sessions": 15,
+        "messages": 3634,
+        "sessions": 22,
         "subTokens": 1878715,
         "subMessages": 5137,
         "subSessions": 50
       },
       {
         "date": "2026-10-15",
-        "tokens": 8349471,
+        "tokens": 14447894,
         "byModel": {
-          "claude-sonnet-5-5": 1461468,
-          "claude-opus-5-5": 6888003
+          "claude-sonnet-5-5": 2036494,
+          "claude-opus-5-5": 12411400
         },
-        "messages": 10063,
-        "sessions": 26,
+        "messages": 20495,
+        "sessions": 60,
         "subTokens": 2296482,
         "subMessages": 7969,
         "subSessions": 51
       },
       {
         "date": "2026-10-16",
-        "tokens": 8633702,
+        "tokens": 12991503,
         "byModel": {
           "claude-sonnet-5-5": 299187,
-          "claude-opus-5-5": 8334515
+          "claude-opus-5-5": 12692316
         },
-        "messages": 17899,
-        "sessions": 23,
+        "messages": 27910,
+        "sessions": 39,
         "subTokens": 1282538,
         "subMessages": 4833,
         "subSessions": 43
       },
       {
         "date": "2026-10-17",
-        "tokens": 4564939,
+        "tokens": 11752537,
         "byModel": {
-          "claude-opus-5-5": 3728042,
-          "claude-sonnet-5-5": 836897
+          "claude-opus-5-5": 10912004,
+          "claude-sonnet-5-5": 840533
         },
-        "messages": 8194,
-        "sessions": 25,
-        "subTokens": 1374162,
-        "subMessages": 4406,
-        "subSessions": 49
+        "messages": 24365,
+        "sessions": 51,
+        "subTokens": 1467913,
+        "subMessages": 4753,
+        "subSessions": 54
       },
       {
         "date": "2026-10-18",
-        "tokens": 3403598,
+        "tokens": 13567031,
         "byModel": {
-          "claude-sonnet-5-5": 180377,
-          "claude-opus-5-5": 3223221
+          "claude-sonnet-5-5": 982745,
+          "claude-opus-5-5": 12584286
         },
-        "messages": 6360,
-        "sessions": 51,
-        "subTokens": 484129,
-        "subMessages": 1520,
-        "subSessions": 25
+        "messages": 23516,
+        "sessions": 78,
+        "subTokens": 540592,
+        "subMessages": 1888,
+        "subSessions": 27
       },
       {
         "date": "2026-10-19",
-        "tokens": 9208479,
+        "tokens": 17907401,
         "byModel": {
-          "claude-sonnet-5-5": 31187,
-          "claude-opus-5-5": 9177292
+          "claude-sonnet-5-5": 44340,
+          "claude-opus-5-5": 17863061
         },
-        "messages": 17402,
-        "sessions": 52,
-        "subTokens": 30388,
-        "subMessages": 126,
-        "subSessions": 6
+        "messages": 35701,
+        "sessions": 70,
+        "subTokens": 43541,
+        "subMessages": 167,
+        "subSessions": 7
       },
       {
         "date": "2026-10-20",
-        "tokens": 23315253,
+        "tokens": 28286187,
         "byModel": {
-          "claude-sonnet-5-5": 141412,
-          "claude-opus-5-5": 23173841
+          "claude-sonnet-5-5": 247685,
+          "claude-opus-5-5": 28038502
         },
-        "messages": 50255,
-        "sessions": 149,
+        "messages": 61380,
+        "sessions": 184,
         "subTokens": 199462,
         "subMessages": 856,
         "subSessions": 20
       },
       {
         "date": "2026-10-21",
-        "tokens": 1753410,
+        "tokens": 2095786,
         "byModel": {
           "claude-sonnet-5-5": 112287,
-          "claude-opus-5-5": 1641123
+          "claude-opus-5-5": 1983499
         },
-        "messages": 2610,
-        "sessions": 23,
+        "messages": 3237,
+        "sessions": 28,
         "subTokens": 402853,
         "subMessages": 1171,
         "subSessions": 17
@@ -2434,8 +2437,8 @@
           "claude-sonnet-5-5": 194512,
           "claude-opus-5-5": 170804
         },
-        "messages": 207,
-        "sessions": 10,
+        "messages": 209,
+        "sessions": 11,
         "subTokens": 252731,
         "subMessages": 1039,
         "subSessions": 24
@@ -2468,78 +2471,78 @@
       },
       {
         "date": "2026-10-25",
-        "tokens": 2485115,
+        "tokens": 10722879,
         "byModel": {
-          "claude-opus-5-5": 2111242,
-          "claude-sonnet-5-5": 373873
+          "claude-opus-5-5": 8411325,
+          "claude-sonnet-5-5": 2311554
         },
-        "messages": 2464,
-        "sessions": 10,
-        "subTokens": 451616,
-        "subMessages": 570,
-        "subSessions": 14
+        "messages": 10695,
+        "sessions": 52,
+        "subTokens": 859820,
+        "subMessages": 1705,
+        "subSessions": 21
       },
       {
         "date": "2026-10-26",
-        "tokens": 4148987,
+        "tokens": 9552064,
         "byModel": {
           "claude-sonnet-5-5": 617873,
-          "claude-opus-5-5": 3531114
+          "claude-opus-5-5": 8934191
         },
-        "messages": 3512,
-        "sessions": 21,
+        "messages": 9127,
+        "sessions": 32,
         "subTokens": 770679,
         "subMessages": 1038,
         "subSessions": 26
       },
       {
         "date": "2026-10-27",
-        "tokens": 10112052,
+        "tokens": 15559256,
         "byModel": {
-          "claude-opus-5-5": 9538296,
+          "claude-opus-5-5": 14985500,
           "claude-sonnet-5-5": 573756
         },
-        "messages": 5847,
-        "sessions": 24,
+        "messages": 10339,
+        "sessions": 37,
         "subTokens": 669781,
         "subMessages": 670,
         "subSessions": 14
       },
       {
         "date": "2026-10-28",
-        "tokens": 7547754,
+        "tokens": 16971403,
         "byModel": {
-          "claude-opus-5-5": 7130470,
+          "claude-opus-5-5": 16554119,
           "claude-sonnet-5-5": 417284
         },
-        "messages": 10313,
-        "sessions": 28,
+        "messages": 17568,
+        "sessions": 39,
         "subTokens": 479111,
         "subMessages": 570,
         "subSessions": 14
       },
       {
         "date": "2026-10-29",
-        "tokens": 9007553,
+        "tokens": 13567873,
         "byModel": {
-          "claude-opus-5-5": 8408599,
+          "claude-opus-5-5": 12968919,
           "claude-sonnet-5-5": 598954
         },
-        "messages": 17376,
-        "sessions": 32,
+        "messages": 22721,
+        "sessions": 42,
         "subTokens": 1169497,
         "subMessages": 1147,
         "subSessions": 17
       },
       {
         "date": "2026-10-30",
-        "tokens": 5976075,
+        "tokens": 10104457,
         "byModel": {
-          "claude-opus-5-5": 2292522,
+          "claude-opus-5-5": 6420904,
           "claude-sonnet-5-5": 3683553
         },
-        "messages": 3066,
-        "sessions": 14,
+        "messages": 11915,
+        "sessions": 20,
         "subTokens": 4138417,
         "subMessages": 3370,
         "subSessions": 34
@@ -2559,199 +2562,201 @@
       },
       {
         "date": "2026-11-01",
-        "tokens": 2761821,
+        "tokens": 37389097,
         "byModel": {
-          "claude-opus-5-5": 2442171,
-          "claude-sonnet-5-5": 319650
+          "claude-opus-5-5": 36844553,
+          "claude-sonnet-5-5": 505421,
+          "claude-fable-5-2": 39123
         },
-        "messages": 1150,
-        "sessions": 12,
-        "subTokens": 605928,
-        "subMessages": 799,
-        "subSessions": 16
+        "messages": 47737,
+        "sessions": 13,
+        "subTokens": 784718,
+        "subMessages": 1228,
+        "subSessions": 21
       },
       {
         "date": "2026-11-02",
-        "tokens": 10091318,
+        "tokens": 15016511,
         "byModel": {
-          "claude-sonnet-5-5": 238506,
-          "claude-opus-5-5": 9852812
+          "claude-sonnet-5-5": 241041,
+          "claude-opus-5-5": 14775470
         },
-        "messages": 8841,
-        "sessions": 27,
-        "subTokens": 657635,
-        "subMessages": 902,
-        "subSessions": 20
+        "messages": 11774,
+        "sessions": 32,
+        "subTokens": 840925,
+        "subMessages": 1288,
+        "subSessions": 22
       },
       {
         "date": "2026-11-03",
-        "tokens": 23198432,
+        "tokens": 28614609,
         "byModel": {
           "claude-sonnet-5-5": 610105,
-          "claude-opus-5-5": 22588327
+          "claude-opus-5-5": 28004504
         },
-        "messages": 19679,
-        "sessions": 33,
-        "subTokens": 698014,
-        "subMessages": 863,
-        "subSessions": 16
+        "messages": 24510,
+        "sessions": 42,
+        "subTokens": 719280,
+        "subMessages": 913,
+        "subSessions": 18
       },
       {
         "date": "2026-11-04",
-        "tokens": 4666983,
+        "tokens": 5816663,
         "byModel": {
-          "claude-opus-5-5": 4312262,
+          "claude-opus-5-5": 5461942,
           "claude-sonnet-5-5": 354053,
           "claude-haiku-5-5": 668
         },
-        "messages": 7280,
-        "sessions": 9,
-        "subTokens": 445293,
-        "subMessages": 601,
-        "subSessions": 14
+        "messages": 8120,
+        "sessions": 12,
+        "subTokens": 492409,
+        "subMessages": 714,
+        "subSessions": 15
       },
       {
         "date": "2026-11-05",
-        "tokens": 16433833,
+        "tokens": 18828187,
         "byModel": {
-          "claude-opus-5-5": 16301090,
+          "claude-opus-5-5": 18695444,
           "claude-fable-5-2": 132743
         },
-        "messages": 30387,
-        "sessions": 10,
+        "messages": 32629,
+        "sessions": 12,
         "subTokens": 0,
         "subMessages": 0,
         "subSessions": 0
       },
       {
         "date": "2026-11-06",
-        "tokens": 5999990,
+        "tokens": 9836196,
         "byModel": {
-          "claude-opus-5-5": 5564747,
+          "claude-opus-5-5": 9400953,
           "claude-sonnet-5-5": 435243
         },
-        "messages": 9515,
-        "sessions": 22,
+        "messages": 16964,
+        "sessions": 31,
         "subTokens": 536560,
         "subMessages": 716,
         "subSessions": 15
       },
       {
         "date": "2026-11-07",
-        "tokens": 3029302,
+        "tokens": 8274260,
         "byModel": {
-          "claude-opus-5-5": 3029302
+          "claude-opus-5-5": 8274260
         },
-        "messages": 4563,
-        "sessions": 6,
+        "messages": 13778,
+        "sessions": 26,
         "subTokens": 0,
         "subMessages": 0,
         "subSessions": 0
       },
       {
         "date": "2026-11-08",
-        "tokens": 980772,
+        "tokens": 2487025,
         "byModel": {
-          "claude-opus-5-5": 980772
+          "claude-opus-5-5": 2487025
         },
-        "messages": 1553,
-        "sessions": 2,
+        "messages": 4365,
+        "sessions": 9,
         "subTokens": 0,
         "subMessages": 0,
         "subSessions": 0
       },
       {
         "date": "2026-11-09",
-        "tokens": 6680779,
+        "tokens": 9641798,
         "byModel": {
           "claude-sonnet-5-5": 66,
-          "claude-opus-5-5": 6680713
+          "claude-opus-5-5": 9641732
         },
-        "messages": 11463,
-        "sessions": 32,
+        "messages": 16731,
+        "sessions": 45,
         "subTokens": 0,
         "subMessages": 0,
         "subSessions": 0
       },
       {
         "date": "2026-11-10",
-        "tokens": 11980022,
+        "tokens": 19325818,
         "byModel": {
-          "claude-opus-5-5": 9826233,
+          "claude-opus-5-5": 16673939,
           "claude-sonnet-5-5": 359184,
           "claude-haiku-5-5": 278768,
-          "claude-fable-5-2": 1515837
+          "claude-fable-5-2": 2013927
         },
-        "messages": 18041,
-        "sessions": 48,
+        "messages": 24517,
+        "sessions": 68,
         "subTokens": 487141,
         "subMessages": 637,
         "subSessions": 14
       },
       {
         "date": "2026-11-11",
-        "tokens": 10272792,
+        "tokens": 13774927,
         "byModel": {
-          "claude-haiku-5-5": 140761,
-          "claude-opus-5-5": 9680854,
+          "claude-haiku-5-5": 374692,
+          "claude-opus-5-5": 12949058,
           "claude-sonnet-5-5": 371345,
           "claude-fable-5-2": 79832
         },
-        "messages": 11127,
-        "sessions": 71,
+        "messages": 16390,
+        "sessions": 86,
         "subTokens": 493443,
         "subMessages": 629,
         "subSessions": 14
       },
       {
         "date": "2026-11-12",
-        "tokens": 2950680,
+        "tokens": 9515732,
         "byModel": {
-          "claude-opus-5-5": 2604103,
-          "claude-sonnet-5-5": 346577
+          "claude-opus-5-5": 7390194,
+          "claude-sonnet-5-5": 346577,
+          "claude-fable-5-2": 1778961
         },
-        "messages": 2598,
-        "sessions": 6,
+        "messages": 8454,
+        "sessions": 18,
         "subTokens": 448776,
         "subMessages": 533,
         "subSessions": 14
       },
       {
         "date": "2026-11-13",
-        "tokens": 3121613,
+        "tokens": 9709456,
         "byModel": {
-          "claude-opus-5-5": 2286312,
+          "claude-opus-5-5": 8602760,
           "claude-sonnet-5-5": 381907,
-          "claude-fable-5-2": 453394
+          "claude-fable-5-2": 724789
         },
-        "messages": 3130,
-        "sessions": 8,
+        "messages": 9493,
+        "sessions": 23,
         "subTokens": 516835,
         "subMessages": 554,
         "subSessions": 14
       },
       {
         "date": "2026-11-14",
-        "tokens": 6056430,
+        "tokens": 11071754,
         "byModel": {
-          "claude-opus-5-5": 4889419,
+          "claude-opus-5-5": 9904743,
           "claude-fable-5-2": 1167011
         },
-        "messages": 5107,
-        "sessions": 16,
+        "messages": 8669,
+        "sessions": 33,
         "subTokens": 0,
         "subMessages": 0,
         "subSessions": 0
       },
       {
         "date": "2026-11-15",
-        "tokens": 11524032,
+        "tokens": 14173869,
         "byModel": {
-          "claude-fable-5-2": 1669134,
+          "claude-fable-5-2": 4318971,
           "claude-opus-5-5": 9854898
         },
-        "messages": 18597,
-        "sessions": 9,
+        "messages": 20402,
+        "sessions": 10,
         "subTokens": 0,
         "subMessages": 0,
         "subSessions": 0
@@ -2770,80 +2775,81 @@
       },
       {
         "date": "2026-11-17",
-        "tokens": 4234315,
+        "tokens": 9676931,
         "byModel": {
-          "claude-opus-5-5": 4090561,
+          "claude-opus-5-5": 9533177,
           "claude-sonnet-5-5": 143754
         },
-        "messages": 3686,
-        "sessions": 14,
+        "messages": 6939,
+        "sessions": 23,
         "subTokens": 166640,
         "subMessages": 264,
         "subSessions": 4
       },
       {
         "date": "2026-11-18",
-        "tokens": 27599875,
+        "tokens": 29760106,
         "byModel": {
-          "claude-opus-5-5": 27200056,
-          "claude-sonnet-5-5": 399819
+          "claude-opus-5-5": 29339867,
+          "claude-sonnet-5-5": 399819,
+          "claude-fable-5-2": 20420
         },
-        "messages": 38825,
-        "sessions": 10,
+        "messages": 40549,
+        "sessions": 16,
         "subTokens": 1682188,
         "subMessages": 1823,
         "subSessions": 22
       },
       {
         "date": "2026-11-19",
-        "tokens": 911932,
+        "tokens": 3275646,
         "byModel": {
           "claude-opus-5-5": 164694,
           "claude-sonnet-5-5": 374229,
-          "claude-fable-5-2": 373009
+          "claude-fable-5-2": 2736723
         },
-        "messages": 638,
-        "sessions": 4,
+        "messages": 2468,
+        "sessions": 5,
         "subTokens": 469630,
         "subMessages": 566,
         "subSessions": 14
       },
       {
         "date": "2026-11-20",
-        "tokens": 15880094,
+        "tokens": 24151646,
         "byModel": {
-          "claude-opus-5-5": 15279305,
+          "claude-opus-5-5": 23318260,
           "claude-sonnet-5-5": 430208,
-          "claude-fable-5-2": 170581
+          "claude-fable-5-2": 403178
         },
-        "messages": 16789,
-        "sessions": 11,
+        "messages": 25489,
+        "sessions": 15,
         "subTokens": 1415241,
         "subMessages": 1192,
         "subSessions": 16
       },
       {
         "date": "2026-11-21",
-        "tokens": 11493957,
+        "tokens": 17563891,
         "byModel": {
-          "claude-opus-5-5": 10095471,
-          "claude-fable-5-2": 1398486
+          "claude-opus-5-5": 15908597,
+          "claude-fable-5-2": 1655294
         },
-        "messages": 9150,
-        "sessions": 17,
+        "messages": 15152,
+        "sessions": 28,
         "subTokens": 0,
         "subMessages": 0,
         "subSessions": 0
       },
       {
         "date": "2026-11-22",
-        "tokens": 5068181,
+        "tokens": 7359404,
         "byModel": {
-          "claude-opus-5-5": 4761789,
+          "claude-opus-5-5": 7053012,
           "claude-fable-5-2": 306392
         },
-        "messages": 11623,
-        "sessions": 23,
+        "messages": 16052,
+        "sessions": 41,
         "subTokens": 0,
         "subMessages": 0,
         "subSessions": 0
@@ -2862,246 +2868,265 @@
       },
       {
         "date": "2026-11-24",
-        "tokens": 3328010,
+        "tokens": 5390463,
         "byModel": {
-          "claude-opus-5-5": 838694,
+          "claude-opus-5-5": 1965955,
           "claude-sonnet-5-5": 415328,
-          "claude-fable-5-2": 2073988
+          "claude-fable-5-2": 3009180
         },
-        "messages": 1118,
-        "sessions": 4,
-        "subTokens": 1934458,
-        "subMessages": 2168,
-        "subSessions": 31
+        "messages": 2590,
+        "sessions": 9,
+        "subTokens": 2385753,
+        "subMessages": 3026,
+        "subSessions": 38
       },
       {
         "date": "2026-11-25",
-        "tokens": 24882619,
+        "tokens": 26172685,
         "byModel": {
-          "claude-opus-5-5": 24341463,
+          "claude-opus-5-5": 25631529,
           "claude-sonnet-5-5": 456467,
           "claude-fable-5-2": 84689
         },
-        "messages": 32803,
-        "sessions": 14,
-        "subTokens": 556547,
-        "subMessages": 627,
-        "subSessions": 14
-      },
-      {
-        "date": "2026-11-26",
-        "tokens": 13110840,
-        "byModel": {
-          "claude-opus-5-5": 12719405,
-          "claude-sonnet-5-5": 391435
-        },
-        "messages": 7619,
-        "sessions": 15,
-        "subTokens": 1766503,
-        "subMessages": 1197,
-        "subSessions": 24
-      },
-      {
-        "date": "2026-11-27",
-        "tokens": 2603059,
-        "byModel": {
-          "claude-opus-5-5": 1588742,
-          "claude-sonnet-5-5": 280018,
-          "claude-fable-5-2": 734299
-        },
-        "messages": 1838,
-        "sessions": 5,
-        "subTokens": 370846,
-        "subMessages": 461,
-        "subSessions": 14
-      },
-      {
-        "date": "2026-11-28",
-        "tokens": 6347492,
-        "byModel": {
-          "claude-opus-5-5": 5493435,
-          "claude-fable-5-2": 854057
-        },
-        "messages": 3886,
-        "sessions": 8,
-        "subTokens": 0,
-        "subMessages": 0,
-        "subSessions": 0
-      },
-      {
-        "date": "2026-11-29",
-        "tokens": 10701162,
-        "byModel": {
-          "claude-opus-5-5": 10701162
-        },
-        "messages": 7180,
-        "sessions": 9,
-        "subTokens": 450047,
-        "subMessages": 840,
-        "subSessions": 11
-      },
-      {
-        "date": "2026-11-30",
-        "tokens": 9556638,
-        "byModel": {
-          "claude-opus-5-5": 9556638
-        },
-        "messages": 11665,
-        "sessions": 14,
-        "subTokens": 0,
-        "subMessages": 0,
-        "subSessions": 0
-      },
-      {
-        "date": "2026-12-01",
-        "tokens": 8503700,
-        "byModel": {
-          "claude-opus-5-5": 8102182,
-          "claude-sonnet-5-5": 401518
-        },
-        "messages": 10114,
-        "sessions": 14,
-        "subTokens": 1330657,
-        "subMessages": 1692,
+        "messages": 33908,
+        "sessions": 17,
+        "subTokens": 882666,
+        "subMessages": 1358,
         "subSessions": 20
       },
       {
-        "date": "2026-12-02",
-        "tokens": 5178877,
+        "date": "2026-11-26",
+        "tokens": 16430746,
         "byModel": {
-          "claude-opus-5-5": 4818259,
+          "claude-opus-5-5": 15817105,
+          "claude-sonnet-5-5": 391435,
+          "claude-fable-5-2": 222206
+        },
+        "messages": 11017,
+        "sessions": 28,
+        "subTokens": 2177115,
+        "subMessages": 2115,
+        "subSessions": 30
+      },
+      {
+        "date": "2026-11-27",
+        "tokens": 5829252,
+        "byModel": {
+          "claude-opus-5-5": 4479857,
+          "claude-sonnet-5-5": 280018,
+          "claude-fable-5-2": 1069377
+        },
+        "messages": 4854,
+        "sessions": 11,
+        "subTokens": 727593,
+        "subMessages": 1299,
+        "subSessions": 20
+      },
+      {
+        "date": "2026-11-28",
+        "tokens": 8935469,
+        "byModel": {
+          "claude-opus-5-5": 7754131,
+          "claude-fable-5-2": 1181338
+        },
+        "messages": 6415,
+        "sessions": 19,
+        "subTokens": 397701,
+        "subMessages": 729,
+        "subSessions": 6
+      },
+      {
+        "date": "2026-11-29",
+        "tokens": 15557093,
+        "byModel": {
+          "claude-opus-5-5": 15557093
+        },
+        "messages": 10723,
+        "sessions": 19,
+        "subTokens": 1375553,
+        "subMessages": 2289,
+        "subSessions": 28
+      },
+      {
+        "date": "2026-11-30",
+        "tokens": 17116780,
+        "byModel": {
+          "claude-opus-5-5": 17116780
+        },
+        "messages": 18684,
+        "sessions": 31,
+        "subTokens": 345282,
+        "subMessages": 796,
+        "subSessions": 6
+      },
+      {
+        "date": "2026-12-01",
+        "tokens": 9116589,
+        "byModel": {
+          "claude-opus-5-5": 8715071,
+          "claude-sonnet-5-5": 401518
+        },
+        "messages": 10497,
+        "sessions": 16,
+        "subTokens": 1785578,
+        "subMessages": 2522,
+        "subSessions": 26
+      },
+      {
+        "date": "2026-12-02",
+        "tokens": 5735504,
+        "byModel": {
+          "claude-opus-5-5": 5374886,
           "claude-sonnet-5-5": 360618
         },
-        "messages": 10096,
-        "sessions": 8,
-        "subTokens": 468121,
-        "subMessages": 632,
-        "subSessions": 15
+        "messages": 10318,
+        "sessions": 10,
+        "subTokens": 911773,
+        "subMessages": 1558,
+        "subSessions": 21
       },
       {
         "date": "2026-12-03",
-        "tokens": 1851296,
+        "tokens": 44627655,
         "byModel": {
-          "claude-opus-5-5": 1477188,
-          "claude-sonnet-5-5": 374108
+          "claude-opus-5-5": 42183927,
+          "claude-sonnet-5-5": 374108,
+          "claude-fable-5-2": 2069620
         },
-        "messages": 2650,
-        "sessions": 7,
-        "subTokens": 469129,
-        "subMessages": 547,
-        "subSessions": 14
+        "messages": 58603,
+        "sessions": 44,
+        "subTokens": 2462528,
+        "subMessages": 4404,
+        "subSessions": 42
+      },
+      {
+        "date": "2026-12-04",
+        "tokens": 7085829,
+        "byModel": {
+          "claude-opus-5-5": 6862694,
+          "claude-fable-5-2": 223135
+        },
+        "messages": 4495,
+        "sessions": 16,
+        "subTokens": 2707660,
+        "subMessages": 3773,
+        "subSessions": 25
       },
       {
         "date": "2026-12-05",
-        "tokens": 7383592,
+        "tokens": 19279323,
         "byModel": {
-          "claude-opus-5-5": 7383592
+          "claude-opus-5-5": 19279323
         },
-        "messages": 12143,
-        "sessions": 13,
-        "subTokens": 0,
-        "subMessages": 0,
-        "subSessions": 0
+        "messages": 28307,
+        "sessions": 32,
+        "subTokens": 524837,
+        "subMessages": 901,
+        "subSessions": 6
       },
       {
         "date": "2026-12-06",
-        "tokens": 8575327,
+        "tokens": 18103135,
         "byModel": {
-          "claude-opus-5-5": 8575327
+          "claude-opus-5-5": 16923429,
+          "claude-fable-5-2": 1179706
         },
-        "messages": 10026,
-        "sessions": 47,
-        "subTokens": 0,
-        "subMessages": 0,
-        "subSessions": 0
+        "messages": 20591,
+        "sessions": 101,
+        "subTokens": 384215,
+        "subMessages": 831,
+        "subSessions": 7
       },
       {
         "date": "2026-12-07",
-        "tokens": 18166884,
+        "tokens": 29493128,
         "byModel": {
-          "claude-opus-5-5": 17816928,
+          "claude-opus-5-5": 29143172,
           "claude-sonnet-5-5": 349956
         },
-        "messages": 28780,
-        "sessions": 109,
-        "subTokens": 441984,
-        "subMessages": 616,
-        "subSessions": 14
+        "messages": 47343,
+        "sessions": 259,
+        "subTokens": 830793,
+        "subMessages": 1371,
+        "subSessions": 20
       },
       {
         "date": "2026-12-08",
-        "tokens": 19520997,
+        "tokens": 26110155,
         "byModel": {
-          "claude-opus-5-5": 19135604,
+          "claude-opus-5-5": 25724762,
           "claude-sonnet-5-5": 385393
         },
-        "messages": 34373,
-        "sessions": 46,
-        "subTokens": 489157,
-        "subMessages": 575,
-        "subSessions": 14
-      },
-      {
-        "date": "2026-12-09",
-        "tokens": 10439827,
-        "byModel": {
-          "claude-opus-5-5": 10038742,
-          "claude-sonnet-5-5": 401085
-        },
-        "messages": 13340,
-        "sessions": 48,
-        "subTokens": 1134649,
-        "subMessages": 2129,
+        "messages": 45120,
+        "sessions": 131,
+        "subTokens": 1097488,
+        "subMessages": 1921,
         "subSessions": 24
       },
       {
-        "date": "2026-12-10",
-        "tokens": 786504,
+        "date": "2026-12-09",
+        "tokens": 22413162,
         "byModel": {
-          "claude-opus-5-5": 543252,
-          "claude-sonnet-5-5": 243252
+          "claude-opus-5-5": 22012077,
+          "claude-sonnet-5-5": 401085
         },
-        "messages": 323,
-        "sessions": 3,
-        "subTokens": 320323,
-        "subMessages": 486,
-        "subSessions": 14
+        "messages": 31724,
+        "sessions": 100,
+        "subTokens": 1425803,
+        "subMessages": 2801,
+        "subSessions": 30
+      },
+      {
+        "date": "2026-12-10",
+        "tokens": 20082873,
+        "byModel": {
+          "claude-opus-5-5": 19838159,
+          "claude-sonnet-5-5": 243252,
+          "claude-haiku-5-5": 1462
+        },
+        "messages": 26296,
+        "sessions": 50,
+        "subTokens": 321785,
+        "subMessages": 491,
+        "subSessions": 15
       },
       {
         "date": "2026-12-11",
-        "tokens": 516911,
+        "tokens": 22449168,
         "byModel": {
-          "claude-opus-5-5": 149821,
+          "claude-opus-5-5": 22082078,
           "claude-sonnet-5-5": 367090
         },
-        "messages": 156,
-        "sessions": 2,
-        "subTokens": 449407,
-        "subMessages": 578,
-        "subSessions": 14
+        "messages": 22200,
+        "sessions": 28,
+        "subTokens": 1305859,
+        "subMessages": 2304,
+        "subSessions": 24
       },
       {
         "date": "2026-12-12",
-        "tokens": 1788117,
+        "tokens": 8923312,
         "byModel": {
-          "claude-opus-5-5": 1760119,
-          "claude-haiku-5-5": 27998
+          "claude-opus-5-5": 8786546,
+          "claude-haiku-5-5": 27998,
+          "claude-opus-4-8": 19336,
+          "claude-opus-5-6": 89432
         },
-        "messages": 2700,
-        "sessions": 7,
-        "subTokens": 27998,
-        "subMessages": 17,
-        "subSessions": 1
+        "messages": 12423,
+        "sessions": 24,
+        "subTokens": 870243,
+        "subMessages": 1529,
+        "subSessions": 11
       },
       {
         "date": "2026-12-13",
-        "tokens": 10352833,
+        "tokens": 31228370,
         "byModel": {
-          "claude-opus-5-5": 9063770,
-          "claude-opus-5-6": 1289063
+          "claude-opus-5-5": 16121733,
+          "claude-opus-5-6": 15106637
         },
-        "messages": 14356,
-        "sessions": 22,
+        "messages": 37317,
+        "sessions": 28,
         "subTokens": 0,
         "subMessages": 0,
         "subSessions": 0
@@ -3122,136 +3147,167 @@
       },
       {
         "date": "2026-12-15",
-        "tokens": 12616783,
+        "tokens": 20015046,
         "byModel": {
-          "claude-opus-5-5": 5989907,
+          "claude-opus-5-5": 13388170,
           "claude-opus-5": 6626876
         },
-        "messages": 5216,
-        "sessions": 13,
+        "messages": 13368,
+        "sessions": 63,
         "subTokens": 6626876,
         "subMessages": 17137,
         "subSessions": 16
       },
       {
         "date": "2026-12-16",
-        "tokens": 11540753,
+        "tokens": 25426891,
         "byModel": {
-          "claude-opus-5-5": 6080835,
-          "claude-opus-5": 5459918
+          "claude-opus-5-5": 18116202,
+          "claude-opus-5": 5459918,
+          "claude-opus-5-6": 1779718,
+          "claude-sonnet-5-5": 3810,
+          "claude-haiku-5-5": 67243
         },
-        "messages": 8784,
-        "sessions": 22,
-        "subTokens": 5459918,
-        "subMessages": 23200,
-        "subSessions": 30
+        "messages": 28238,
+        "sessions": 130,
+        "subTokens": 6595578,
+        "subMessages": 24924,
+        "subSessions": 47
       },
       {
         "date": "2026-12-17",
-        "tokens": 8479483,
+        "tokens": 12279996,
         "byModel": {
-          "claude-opus-5-5": 8479483
+          "claude-opus-5-5": 12104265,
+          "claude-haiku-5-5": 175731
         },
-        "messages": 9692,
-        "sessions": 6,
-        "subTokens": 0,
-        "subMessages": 0,
-        "subSessions": 0
+        "messages": 14031,
+        "sessions": 61,
+        "subTokens": 534241,
+        "subMessages": 297,
+        "subSessions": 5
       },
       {
         "date": "2026-12-18",
-        "tokens": 10770,
+        "tokens": 2708630,
         "byModel": {
-          "claude-opus-5-5": 10770
+          "claude-opus-5-5": 2685356,
+          "claude-haiku-5-5": 23274
         },
-        "messages": 0,
-        "sessions": 0,
-        "subTokens": 10770,
-        "subMessages": 55,
-        "subSessions": 2
+        "messages": 3250,
+        "sessions": 11,
+        "subTokens": 685958,
+        "subMessages": 1438,
+        "subSessions": 13
       },
       {
         "date": "2026-12-19",
-        "tokens": 47384,
+        "tokens": 1865722,
         "byModel": {
-          "claude-opus-5-5": 47384
+          "claude-opus-5-5": 1865722
         },
-        "messages": 47,
-        "sessions": 1,
-        "subTokens": 0,
-        "subMessages": 0,
-        "subSessions": 0
+        "messages": 1366,
+        "sessions": 5,
+        "subTokens": 689457,
+        "subMessages": 1531,
+        "subSessions": 10
+      },
+      {
+        "date": "2026-12-20",
+        "tokens": 1092022,
+        "byModel": {
+          "claude-opus-5-5": 1092022
+        },
+        "messages": 905,
+        "sessions": 4,
+        "subTokens": 412008,
+        "subMessages": 806,
+        "subSessions": 6
       },
       {
         "date": "2026-12-21",
-        "tokens": 1099810,
+        "tokens": 12619826,
         "byModel": {
-          "claude-opus-5-5": 315377,
-          "claude-opus-5-6": 784433
+          "claude-opus-5-5": 1129119,
+          "claude-opus-5-6": 11490707
         },
-        "messages": 1843,
-        "sessions": 6,
-        "subTokens": 0,
-        "subMessages": 0,
-        "subSessions": 0
+        "messages": 11407,
+        "sessions": 38,
+        "subTokens": 290000,
+        "subMessages": 697,
+        "subSessions": 6
       },
       {
         "date": "2026-12-22",
-        "tokens": 6220026,
+        "tokens": 39221073,
         "byModel": {
-          "claude-opus-5-6": 5031421,
-          "claude-sonnet-5-6": 1188599,
-          "claude-sonnet-5-5": 6
+          "claude-opus-5-6": 32558565,
+          "claude-sonnet-5-6": 5318455,
+          "claude-sonnet-5-5": 2821,
+          "claude-opus-5-5": 1341232
         },
-        "messages": 5271,
-        "sessions": 11,
-        "subTokens": 0,
-        "subMessages": 0,
-        "subSessions": 0
+        "messages": 33117,
+        "sessions": 54,
+        "subTokens": 3813224,
+        "subMessages": 2978,
+        "subSessions": 26
       },
       {
         "date": "2026-12-23",
-        "tokens": 11545210,
+        "tokens": 18551803,
         "byModel": {
-          "claude-opus-5-6": 11545210
+          "claude-opus-5-6": 17738684,
+          "claude-opus-5-5": 813119
         },
-        "messages": 12897,
-        "sessions": 12,
-        "subTokens": 0,
-        "subMessages": 0,
-        "subSessions": 0
+        "messages": 19111,
+        "sessions": 25,
+        "subTokens": 414683,
+        "subMessages": 842,
+        "subSessions": 6
+      },
+      {
+        "date": "2026-12-24",
+        "tokens": 788014,
+        "byModel": {
+          "claude-opus-5-5": 788014
+        },
+        "messages": 609,
+        "sessions": 2,
+        "subTokens": 488878,
+        "subMessages": 1109,
+        "subSessions": 8
       }
     ],
     "hourCounts": {
-      "0": 66,
-      "7": 83,
-      "8": 79,
-      "9": 96,
-      "10": 135,
-      "11": 90,
-      "12": 65,
-      "13": 61,
-      "14": 67,
-      "15": 56,
-      "16": 51,
-      "17": 62,
-      "18": 81,
-      "19": 59,
-      "20": 87,
-      "21": 94,
-      "22": 87,
-      "6": 50,
-      "5": 19,
-      "23": 97,
-      "1": 61,
-      "2": 63,
-      "3": 56,
-      "4": 36
+      "0": 112,
+      "7": 113,
+      "8": 127,
+      "9": 161,
+      "10": 196,
+      "11": 179,
+      "12": 136,
+      "13": 128,
+      "14": 135,
+      "15": 121,
+      "16": 118,
+      "17": 122,
+      "18": 136,
+      "19": 137,
+      "20": 169,
+      "21": 190,
+      "22": 171,
+      "6": 75,
+      "5": 64,
+      "23": 168,
+      "1": 105,
+      "2": 96,
+      "3": 115,
+      "4": 61
     },
     "subagents": {
-      "sessions": 3974,
-      "messages": 411032,
-      "totalTokens": 136085697,
+      "sessions": 4691,
+      "messages": 501081,
+      "totalTokens": 171638017,
       "models": [
         {
           "model": "claude-opus-4-8",
@@ -3260,34 +3316,43 @@
           "cacheRead": 4099340399,
           "cacheCreation": 375060441,
           "total": 68179763,
-          "pct": 50.1
+          "pct": 39.7
+        },
+        {
+          "model": "claude-opus-5-5",
+          "in": 145082,
+          "out": 51759634,
+          "cacheRead": 10788881214,
+          "cacheCreation": 568715536,
+          "total": 51904716,
+          "pct": 30.2
         },
         {
           "model": "claude-sonnet-5",
-          "in": 4385899,
-          "out": 46093743,
-          "cacheRead": 13336831667,
-          "cacheCreation": 792852018,
-          "total": 47190974,
-          "pct": 34.7
-        },
-        {
-          "model": "claude-opus-5",
-          "in": 484919,
-          "out": 37645203,
-          "cacheRead": 10379796111,
-          "cacheCreation": 416405234,
-          "total": 38130122,
-          "pct": 28.0
+          "in": 4397377,
+          "out": 48727790,
+          "cacheRead": 14104007526,
+          "cacheCreation": 844263588,
+          "total": 49836499,
+          "pct": 29.0
         },
         {
           "model": "claude-sonnet-5-5",
-          "in": 121776,
-          "out": 37367471,
-          "cacheRead": 8875220146,
-          "cacheCreation": 698962210,
-          "total": 37489247,
-          "pct": 27.5
+          "in": 144344,
+          "out": 41885369,
+          "cacheRead": 10520418416,
+          "cacheCreation": 751014511,
+          "total": 42029713,
+          "pct": 24.5
+        },
+        {
+          "model": "claude-opus-5",
+          "in": 489165,
+          "out": 39151900,
+          "cacheRead": 10689376961,
+          "cacheCreation": 435420993,
+          "total": 39641065,
+          "pct": 23.1
         },
         {
           "model": "claude-sonnet-4-6",
@@ -3296,16 +3361,7 @@
           "cacheRead": 3975875384,
           "cacheCreation": 443012027,
           "total": 31568556,
-          "pct": 23.2
-        },
-        {
-          "model": "claude-opus-5-5",
-          "in": 74298,
-          "out": 28049377,
-          "cacheRead": 5928751817,
-          "cacheCreation": 336102883,
-          "total": 28123675,
-          "pct": 20.7
+          "pct": 18.4
         },
         {
           "model": "claude-opus-4-7",
@@ -3314,7 +3370,7 @@
           "cacheRead": 2587042743,
           "cacheCreation": 420396918,
           "total": 21102298,
-          "pct": 15.5
+          "pct": 12.3
         },
         {
           "model": "claude-fable-5",
@@ -3323,7 +3379,16 @@
           "cacheRead": 368829089,
           "cacheCreation": 42721914,
           "total": 6831974,
-          "pct": 5.0
+          "pct": 4.0
+        },
+        {
+          "model": "claude-sonnet-5-6",
+          "in": 1176,
+          "out": 2805459,
+          "cacheRead": 46336782,
+          "cacheCreation": 6893057,
+          "total": 2806635,
+          "pct": 1.6
         },
         {
           "model": "claude-haiku-4-5-20251001",
@@ -3332,7 +3397,7 @@
           "cacheRead": 155398740,
           "cacheCreation": 14439486,
           "total": 1021900,
-          "pct": 0.8
+          "pct": 0.6
         },
         {
           "model": "claude-fable-5-2",
@@ -3341,7 +3406,16 @@
           "cacheRead": 25394562,
           "cacheCreation": 4307455,
           "total": 774000,
-          "pct": 0.6
+          "pct": 0.5
+        },
+        {
+          "model": "claude-haiku-5-5",
+          "in": 240,
+          "out": 300082,
+          "cacheRead": 1647918,
+          "cacheCreation": 2230820,
+          "total": 300322,
+          "pct": 0.2
         },
         {
           "model": "claude-fable-5-1",
@@ -3350,16 +3424,7 @@
           "cacheRead": 42614542,
           "cacheCreation": 8641968,
           "total": 248206,
-          "pct": 0.2
-        },
-        {
-          "model": "claude-haiku-5-5",
-          "in": 30,
-          "out": 32582,
-          "cacheRead": 331486,
-          "cacheCreation": 364873,
-          "total": 32612,
-          "pct": 0.0
+          "pct": 0.1
         }
       ]
     }
@@ -3367,16 +3432,16 @@
   "codex": {
     "tool": "codex",
     "overview": {
-      "sessions": 678,
-      "messages": 118324,
-      "totalTokens": 4404371114,
-      "activeDays": 78,
-      "peakHour": 11,
+      "sessions": 3350,
+      "messages": 186803,
+      "totalTokens": 5568944515,
+      "activeDays": 138,
+      "peakHour": 23,
       "favoriteModel": "gpt-5.6-sol",
       "firstSessionDate": "2026-03-29T15:46:48.916Z",
-      "lastSessionDate": "2026-09-08T19:48:01.701Z",
-      "currentStreak": 0,
-      "longestStreak": 12
+      "lastSessionDate": "2026-12-23T22:03:36.630Z",
+      "currentStreak": 3,
+      "longestStreak": 33
     },
     "models": [
       {
@@ -3385,8 +3450,26 @@
         "out": 404392074,
         "cacheRead": 138577839130,
         "cacheCreation": 0,
-        "total": 3894305993,
-        "pct": 88.4
+        "total": 3361869107,
+        "pct": 60.4
+      },
+      {
+        "model": "gpt-6.1-sol",
+        "in": 738708052,
+        "out": 169984043,
+        "cacheRead": 39769738624,
+        "cacheCreation": 0,
+        "total": 908692095,
+        "pct": 16.3
+      },
+      {
+        "model": "gpt-6-astra",
+        "in": 759806896,
+        "out": 97253220,
+        "cacheRead": 31716107392,
+        "cacheCreation": 0,
+        "total": 857060116,
+        "pct": 15.4
       },
       {
         "model": "gpt-5.6-terra",
@@ -3394,26 +3477,17 @@
         "out": 18310983,
         "cacheRead": 6331428352,
         "cacheCreation": 0,
-        "total": 160665686,
-        "pct": 3.6
+        "total": 151722144,
+        "pct": 2.7
       },
       {
         "model": "gpt-5.6-luna",
-        "in": 101132184,
-        "out": 12555016,
-        "cacheRead": 4522242944,
+        "in": 103775715,
+        "out": 12846214,
+        "cacheRead": 4572550272,
         "cacheCreation": 0,
-        "total": 113687200,
-        "pct": 2.6
-      },
-      {
-        "model": "gpt-6-astra",
-        "in": 79743734,
-        "out": 10115027,
-        "cacheRead": 3495838976,
-        "cacheCreation": 0,
-        "total": 89858761,
-        "pct": 2.0
+        "total": 116621929,
+        "pct": 2.1
       },
       {
         "model": "gpt-5.4",
@@ -3422,7 +3496,16 @@
         "cacheRead": 430290176,
         "cacheCreation": 0,
         "total": 52209705,
-        "pct": 1.2
+        "pct": 0.9
+      },
+      {
+        "model": "codex-auto-review",
+        "in": 43697924,
+        "out": 244996,
+        "cacheRead": 245671537,
+        "cacheCreation": 0,
+        "total": 43942920,
+        "pct": 0.8
       },
       {
         "model": "gpt-5.5",
@@ -3431,16 +3514,16 @@
         "cacheRead": 442619008,
         "cacheCreation": 0,
         "total": 38805302,
-        "pct": 0.9
+        "pct": 0.7
       },
       {
-        "model": "codex-auto-review",
-        "in": 36862859,
-        "out": 153640,
-        "cacheRead": 198777088,
+        "model": "gpt-6.3-astra",
+        "in": 15501004,
+        "out": 2021923,
+        "cacheRead": 901510166,
         "cacheCreation": 0,
-        "total": 37016499,
-        "pct": 0.8
+        "total": 17522927,
+        "pct": 0.3
       },
       {
         "model": "unknown",
@@ -3449,7 +3532,16 @@
         "cacheRead": 761550976,
         "cacheCreation": 0,
         "total": 16026662,
-        "pct": 0.4
+        "pct": 0.3
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "in": 1739330,
+        "out": 508446,
+        "cacheRead": 161955260,
+        "cacheCreation": 0,
+        "total": 2247776,
+        "pct": 0.0
       },
       {
         "model": "gpt-5.4-mini",
@@ -3458,6 +3550,15 @@
         "cacheRead": 17086592,
         "cacheCreation": 0,
         "total": 1795306,
+        "pct": 0.0
+      },
+      {
+        "model": "gpt-6-luna",
+        "in": 346049,
+        "out": 82477,
+        "cacheRead": 11750144,
+        "cacheCreation": 0,
+        "total": 428526,
         "pct": 0.0
       }
     ],
@@ -3893,13 +3994,13 @@
       },
       {
         "date": "2026-07-31",
-        "tokens": 384522,
+        "tokens": 1072233,
         "byModel": {
-          "codex-auto-review": 118073,
-          "gpt-5.6-sol": 266449
+          "gpt-5.6-sol": 954160,
+          "codex-auto-review": 118073
         },
-        "messages": 81,
-        "sessions": 5
+        "messages": 96,
+        "sessions": 6
       },
       {
         "date": "2026-08-01",
@@ -3975,9 +4076,9 @@
         "date": "2026-08-10",
         "tokens": 123744034,
         "byModel": {
-          "gpt-5.6-terra": 16977647,
-          "codex-auto-review": 2006294,
-          "gpt-5.6-sol": 104760093
+          "gpt-5.6-terra": 8034105,
+          "gpt-5.6-sol": 113703635,
+          "codex-auto-review": 2006294
         },
         "messages": 1528,
         "sessions": 26
@@ -4036,22 +4137,22 @@
       },
       {
         "date": "2026-08-22",
-        "tokens": 36364160,
+        "tokens": 38505212,
         "byModel": {
-          "codex-auto-review": 41695,
-          "gpt-5.6-sol": 36322465
+          "gpt-5.6-sol": 38463517,
+          "codex-auto-review": 41695
         },
         "messages": 1388,
-        "sessions": 15
+        "sessions": 23
       },
       {
         "date": "2026-08-23",
-        "tokens": 65350939,
+        "tokens": 65773048,
         "byModel": {
-          "gpt-5.6-sol": 65350939
+          "gpt-5.6-sol": 65773048
         },
         "messages": 1978,
-        "sessions": 21
+        "sessions": 24
       },
       {
         "date": "2026-08-24",
@@ -4109,31 +4210,31 @@
       },
       {
         "date": "2026-08-30",
-        "tokens": 51642212,
+        "tokens": 52189308,
         "byModel": {
-          "gpt-5.6-sol": 51628496,
+          "gpt-5.6-sol": 52175592,
           "codex-auto-review": 13716
         },
         "messages": 1933,
-        "sessions": 14
+        "sessions": 18
       },
       {
         "date": "2026-08-31",
-        "tokens": 214018480,
+        "tokens": 214932840,
         "byModel": {
-          "gpt-5.6-sol": 214018480
+          "gpt-5.6-sol": 214932840
         },
         "messages": 4613,
         "sessions": 29
       },
       {
         "date": "2026-09-01",
-        "tokens": 56064371,
+        "tokens": 56785877,
         "byModel": {
-          "gpt-5.6-sol": 56064371
+          "gpt-5.6-sol": 56785877
         },
         "messages": 2785,
-        "sessions": 9
+        "sessions": 11
       },
       {
         "date": "2026-09-02",
@@ -4157,72 +4258,638 @@
       },
       {
         "date": "2026-09-05",
-        "tokens": 839226521,
+        "tokens": 840647426,
         "byModel": {
-          "gpt-6-astra": 77316094,
-          "gpt-5.6-sol": 566332564,
+          "gpt-6-astra": 78703655,
+          "gpt-5.6-sol": 566365908,
           "gpt-5.6-luna": 54793502,
           "gpt-5.6-terra": 140784361
         },
         "messages": 11969,
-        "sessions": 33
+        "sessions": 37
       },
       {
         "date": "2026-09-06",
-        "tokens": 313780,
+        "tokens": 2311273,
         "byModel": {
-          "gpt-6-astra": 313780
+          "gpt-6-astra": 1964735,
+          "gpt-5.6-luna": 346538
         },
-        "messages": 6,
-        "sessions": 1
+        "messages": 57,
+        "sessions": 13
       },
       {
         "date": "2026-09-07",
-        "tokens": 13621907,
+        "tokens": 21006785,
         "byModel": {
           "gpt-5.6-luna": 3340372,
-          "gpt-6-astra": 10281535
+          "gpt-6-astra": 17646087,
+          "gpt-5.6-sol": 20326
         },
-        "messages": 510,
-        "sessions": 3
+        "messages": 776,
+        "sessions": 6
       },
       {
         "date": "2026-09-08",
-        "tokens": 617705295,
+        "tokens": 617803197,
         "byModel": {
-          "gpt-6-astra": 1947352,
-          "gpt-5.6-sol": 560759669,
+          "gpt-5.6-sol": 14522,
+          "gpt-6-astra": 562790401,
           "gpt-5.6-luna": 54998274
         },
         "messages": 24877,
-        "sessions": 14
+        "sessions": 16
+      },
+      {
+        "date": "2026-09-10",
+        "tokens": 244760,
+        "byModel": {
+          "gpt-6-astra": 244760
+        },
+        "messages": 3,
+        "sessions": 3
+      },
+      {
+        "date": "2026-09-12",
+        "tokens": 14270887,
+        "byModel": {
+          "gpt-6-astra": 13879077,
+          "gpt-5.6-luna": 391810
+        },
+        "messages": 829,
+        "sessions": 16
+      },
+      {
+        "date": "2026-09-13",
+        "tokens": 2719058,
+        "byModel": {
+          "gpt-5.6-luna": 2196381,
+          "gpt-6-astra": 522677
+        },
+        "messages": 139,
+        "sessions": 29
+      },
+      {
+        "date": "2026-09-14",
+        "tokens": 1375175,
+        "byModel": {
+          "gpt-6-astra": 1375175
+        },
+        "messages": 26,
+        "sessions": 4
+      },
+      {
+        "date": "2026-09-16",
+        "tokens": 88254,
+        "byModel": {
+          "gpt-5.6-sol": 959,
+          "gpt-6-astra": 73441,
+          "codex-auto-review": 13854
+        },
+        "messages": 10,
+        "sessions": 3
+      },
+      {
+        "date": "2026-09-17",
+        "tokens": 8282601,
+        "byModel": {
+          "gpt-6-astra": 8259711,
+          "codex-auto-review": 22890
+        },
+        "messages": 323,
+        "sessions": 24
+      },
+      {
+        "date": "2026-09-18",
+        "tokens": 1741472,
+        "byModel": {
+          "gpt-6-astra": 1741472
+        },
+        "messages": 141,
+        "sessions": 2
+      },
+      {
+        "date": "2026-09-19",
+        "tokens": 32828554,
+        "byModel": {
+          "gpt-6-astra": 32828554
+        },
+        "messages": 1310,
+        "sessions": 18
+      },
+      {
+        "date": "2026-09-20",
+        "tokens": 5330984,
+        "byModel": {
+          "gpt-5.6-sol": 5330984
+        },
+        "messages": 635,
+        "sessions": 1
+      },
+      {
+        "date": "2026-09-21",
+        "tokens": 3141497,
+        "byModel": {
+          "gpt-5.6-sol": 3141497
+        },
+        "messages": 95,
+        "sessions": 12
+      },
+      {
+        "date": "2026-09-26",
+        "tokens": 70137207,
+        "byModel": {
+          "gpt-6-astra": 70137207
+        },
+        "messages": 4040,
+        "sessions": 12
+      },
+      {
+        "date": "2026-09-27",
+        "tokens": 29050840,
+        "byModel": {
+          "gpt-6-astra": 29050840
+        },
+        "messages": 857,
+        "sessions": 17
+      },
+      {
+        "date": "2026-09-28",
+        "tokens": 1040923,
+        "byModel": {
+          "gpt-6-astra": 1040923
+        },
+        "messages": 65,
+        "sessions": 1
+      },
+      {
+        "date": "2026-10-01",
+        "tokens": 3630847,
+        "byModel": {
+          "gpt-6-luna": 428526,
+          "gpt-6.1-sol": 3202321
+        },
+        "messages": 145,
+        "sessions": 8
+      },
+      {
+        "date": "2026-10-03",
+        "tokens": 3172552,
+        "byModel": {
+          "gpt-6-astra": 3172552
+        },
+        "messages": 74,
+        "sessions": 1
+      },
+      {
+        "date": "2026-10-04",
+        "tokens": 34470090,
+        "byModel": {
+          "gpt-6.1-sol": 34470090
+        },
+        "messages": 1015,
+        "sessions": 3
+      },
+      {
+        "date": "2026-10-05",
+        "tokens": 4320205,
+        "byModel": {
+          "gpt-6.1-sol": 4320205
+        },
+        "messages": 115,
+        "sessions": 1
+      },
+      {
+        "date": "2026-10-07",
+        "tokens": 44305049,
+        "byModel": {
+          "gpt-6.1-sol": 44305049
+        },
+        "messages": 2203,
+        "sessions": 10
+      },
+      {
+        "date": "2026-10-08",
+        "tokens": 8260702,
+        "byModel": {
+          "gpt-6.1-sol": 7989016,
+          "codex-auto-review": 271686
+        },
+        "messages": 387,
+        "sessions": 10
+      },
+      {
+        "date": "2026-10-13",
+        "tokens": 3478767,
+        "byModel": {
+          "gpt-6.1-sol": 3478767
+        },
+        "messages": 75,
+        "sessions": 7
+      },
+      {
+        "date": "2026-10-15",
+        "tokens": 11193704,
+        "byModel": {
+          "gpt-6.1-sol": 11193704
+        },
+        "messages": 410,
+        "sessions": 52
+      },
+      {
+        "date": "2026-10-16",
+        "tokens": 2832217,
+        "byModel": {
+          "gpt-6.1-sol": 2832217
+        },
+        "messages": 130,
+        "sessions": 8
+      },
+      {
+        "date": "2026-10-17",
+        "tokens": 655598,
+        "byModel": {
+          "gpt-6.1-sol": 655598
+        },
+        "messages": 18,
+        "sessions": 1
+      },
+      {
+        "date": "2026-10-18",
+        "tokens": 25341504,
+        "byModel": {
+          "gpt-6.1-sol": 25341504
+        },
+        "messages": 1096,
+        "sessions": 65
+      },
+      {
+        "date": "2026-10-19",
+        "tokens": 42276415,
+        "byModel": {
+          "gpt-6.1-sol": 42276415
+        },
+        "messages": 2994,
+        "sessions": 53
+      },
+      {
+        "date": "2026-10-20",
+        "tokens": 119841162,
+        "byModel": {
+          "gpt-6.1-sol": 116575155,
+          "gpt-6-astra": 3266007
+        },
+        "messages": 9753,
+        "sessions": 118
+      },
+      {
+        "date": "2026-10-21",
+        "tokens": 24033088,
+        "byModel": {
+          "gpt-6.1-sol": 24033088
+        },
+        "messages": 1253,
+        "sessions": 32
+      },
+      {
+        "date": "2026-10-22",
+        "tokens": 16298770,
+        "byModel": {
+          "gpt-6-astra": 2433393,
+          "gpt-6.1-sol": 13865377
+        },
+        "messages": 1278,
+        "sessions": 109
+      },
+      {
+        "date": "2026-10-23",
+        "tokens": 24018695,
+        "byModel": {
+          "gpt-6.1-sol": 11413681,
+          "gpt-6-astra": 12605014
+        },
+        "messages": 1191,
+        "sessions": 101
+      },
+      {
+        "date": "2026-10-24",
+        "tokens": 34884665,
+        "byModel": {
+          "gpt-6.1-sol": 34748228,
+          "gpt-5.6-sol": 136437
+        },
+        "messages": 2555,
+        "sessions": 131
+      },
+      {
+        "date": "2026-10-25",
+        "tokens": 35165233,
+        "byModel": {
+          "gpt-6.1-sol": 32870951,
+          "gpt-6-astra": 2294282
+        },
+        "messages": 1510,
+        "sessions": 129
+      },
+      {
+        "date": "2026-10-26",
+        "tokens": 23127150,
+        "byModel": {
+          "gpt-6.1-sol": 23127150
+        },
+        "messages": 1425,
+        "sessions": 124
+      },
+      {
+        "date": "2026-10-27",
+        "tokens": 12013028,
+        "byModel": {
+          "gpt-6.1-sol": 12013028
+        },
+        "messages": 614,
+        "sessions": 83
+      },
+      {
+        "date": "2026-10-28",
+        "tokens": 23617073,
+        "byModel": {
+          "gpt-6.1-sol": 19548957,
+          "gpt-5.6-sol": 4068116
+        },
+        "messages": 1324,
+        "sessions": 148
+      },
+      {
+        "date": "2026-10-29",
+        "tokens": 21023244,
+        "byModel": {
+          "gpt-6.1-sol": 21023244
+        },
+        "messages": 1548,
+        "sessions": 147
+      },
+      {
+        "date": "2026-10-30",
+        "tokens": 5133659,
+        "byModel": {
+          "gpt-6.1-sol": 5133659
+        },
+        "messages": 396,
+        "sessions": 15
+      },
+      {
+        "date": "2026-10-31",
+        "tokens": 63584013,
+        "byModel": {
+          "gpt-6.1-sol": 62384791,
+          "gpt-5.6-sol": 1199222
+        },
+        "messages": 2616,
+        "sessions": 194
+      },
+      {
+        "date": "2026-11-01",
+        "tokens": 74135870,
+        "byModel": {
+          "gpt-6.1-sol": 74135870
+        },
+        "messages": 2834,
+        "sessions": 290
+      },
+      {
+        "date": "2026-11-02",
+        "tokens": 2883795,
+        "byModel": {
+          "gpt-6.1-sol": 2516443,
+          "gpt-6-astra": 367352
+        },
+        "messages": 215,
+        "sessions": 24
+      },
+      {
+        "date": "2026-11-03",
+        "tokens": 48114945,
+        "byModel": {
+          "gpt-6.1-sol": 41639463,
+          "gpt-6-astra": 6475482
+        },
+        "messages": 2936,
+        "sessions": 156
+      },
+      {
+        "date": "2026-11-04",
+        "tokens": 9322985,
+        "byModel": {
+          "gpt-6.1-sol": 5406771,
+          "gpt-6-astra": 3916214
+        },
+        "messages": 599,
+        "sessions": 58
+      },
+      {
+        "date": "2026-11-05",
+        "tokens": 18474659,
+        "byModel": {
+          "gpt-6.1-sol": 18474659
+        },
+        "messages": 1140,
+        "sessions": 64
+      },
+      {
+        "date": "2026-11-06",
+        "tokens": 9206988,
+        "byModel": {
+          "gpt-6.1-sol": 9206988
+        },
+        "messages": 480,
+        "sessions": 28
+      },
+      {
+        "date": "2026-11-07",
+        "tokens": 12628943,
+        "byModel": {
+          "gpt-6.1-sol": 12628943
+        },
+        "messages": 1166,
+        "sessions": 16
+      },
+      {
+        "date": "2026-11-08",
+        "tokens": 3046914,
+        "byModel": {
+          "gpt-6.1-sol": 3046914
+        },
+        "messages": 212,
+        "sessions": 8
+      },
+      {
+        "date": "2026-11-09",
+        "tokens": 3563234,
+        "byModel": {
+          "gpt-6.1-sol": 3563234
+        },
+        "messages": 246,
+        "sessions": 17
+      },
+      {
+        "date": "2026-11-10",
+        "tokens": 1011205,
+        "byModel": {
+          "gpt-6.1-sol": 1011205
+        },
+        "messages": 88,
+        "sessions": 13
+      },
+      {
+        "date": "2026-11-11",
+        "tokens": 11993011,
+        "byModel": {
+          "gpt-6.1-sol": 11993011
+        },
+        "messages": 585,
+        "sessions": 36
+      },
+      {
+        "date": "2026-11-12",
+        "tokens": 16889983,
+        "byModel": {
+          "gpt-6.1-sol": 16889983
+        },
+        "messages": 1054,
+        "sessions": 63
+      },
+      {
+        "date": "2026-11-13",
+        "tokens": 28829383,
+        "byModel": {
+          "gpt-6.1-sol": 27337045,
+          "gpt-6-astra": 1492338
+        },
+        "messages": 2614,
+        "sessions": 39
+      },
+      {
+        "date": "2026-11-14",
+        "tokens": 95718003,
+        "byModel": {
+          "gpt-6.1-sol": 94939236,
+          "gpt-6-astra": 778767
+        },
+        "messages": 6790,
+        "sessions": 31
+      },
+      {
+        "date": "2026-11-15",
+        "tokens": 28000134,
+        "byModel": {
+          "gpt-6.1-sol": 28000134
+        },
+        "messages": 2008,
+        "sessions": 19
+      },
+      {
+        "date": "2026-11-16",
+        "tokens": 1100001,
+        "byModel": {
+          "gpt-6.1-sol": 1100001
+        },
+        "messages": 48,
+        "sessions": 2
+      },
+      {
+        "date": "2026-12-16",
+        "tokens": 14190428,
+        "byModel": {
+          "gpt-6.3-astra": 13143073,
+          "codex-auto-review": 1047355
+        },
+        "messages": 1602,
+        "sessions": 17
+      },
+      {
+        "date": "2026-12-17",
+        "tokens": 6014994,
+        "byModel": {
+          "gpt-6.3-astra": 3333499,
+          "codex-auto-review": 2681495
+        },
+        "messages": 400,
+        "sessions": 22
+      },
+      {
+        "date": "2026-12-18",
+        "tokens": 934334,
+        "byModel": {
+          "codex-auto-review": 934334
+        },
+        "messages": 190,
+        "sessions": 8
+      },
+      {
+        "date": "2026-12-19",
+        "tokens": 558418,
+        "byModel": {
+          "gpt-6.3-astra": 383408,
+          "codex-auto-review": 175010
+        },
+        "messages": 33,
+        "sessions": 3
+      },
+      {
+        "date": "2026-12-21",
+        "tokens": 2247776,
+        "byModel": {
+          "gpt-6.2-sol": 2247776
+        },
+        "messages": 89,
+        "sessions": 3
+      },
+      {
+        "date": "2026-12-22",
+        "tokens": 856755,
+        "byModel": {
+          "gpt-6.3-astra": 231999,
+          "codex-auto-review": 624756
+        },
+        "messages": 88,
+        "sessions": 8
+      },
+      {
+        "date": "2026-12-23",
+        "tokens": 1585989,
+        "byModel": {
+          "gpt-6.3-astra": 430948,
+          "codex-auto-review": 1155041
+        },
+        "messages": 132,
+        "sessions": 16
       }
     ],
     "hourCounts": {
-      "7": 22,
-      "8": 14,
-      "9": 9,
-      "10": 45,
-      "11": 52,
-      "12": 35,
-      "13": 15,
-      "14": 18,
-      "15": 30,
-      "16": 28,
-      "17": 20,
-      "18": 19,
-      "19": 21,
-      "20": 18,
-      "21": 11,
-      "22": 15,
-      "23": 43,
-      "0": 20,
-      "6": 8,
-      "2": 15,
-      "3": 8,
-      "1": 5,
-      "4": 1,
-      "5": 2
+      "7": 43,
+      "8": 71,
+      "9": 62,
+      "10": 118,
+      "11": 149,
+      "12": 119,
+      "13": 70,
+      "14": 140,
+      "15": 232,
+      "16": 209,
+      "17": 218,
+      "18": 182,
+      "19": 165,
+      "20": 185,
+      "21": 182,
+      "22": 238,
+      "23": 259,
+      "0": 142,
+      "6": 18,
+      "2": 95,
+      "3": 60,
+      "1": 86,
+      "4": 45,
+      "5": 32
     }
   }
 }

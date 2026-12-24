@@ -38,11 +38,13 @@
 
     <div class="controls" role="toolbar" aria-label="Dashboard controls">
       <div class="seg" id="seg-tool" data-state="tool" role="group" aria-label="Tool">
-        <button data-value="claude" class="on">Claude Code</button>
+        <button data-value="all" class="on">All</button>
+        <button data-value="claude">Claude Code</button>
         <button data-value="codex">Codex</button>
       </div>
       <div class="seg" id="seg-window" data-state="window" role="group" aria-label="Time window">
         <button data-value="all" class="on">All</button>
+        <button data-value="365d">365d</button>
         <button data-value="30d">30d</button>
         <button data-value="7d">7d</button>
       </div>
@@ -75,6 +77,11 @@
           <div class="panel panel-wide">
             <div class="panel-head"><h2>Tokens per day</h2><span class="panel-sub" id="bars-sub"></span></div>
             <div id="barchart" class="barchart"></div>
+          </div>
+
+          <div class="panel panel-wide">
+            <div class="panel-head"><h2>Average per day</h2><span class="panel-sub" id="avg-sub"></span></div>
+            <div id="avgchart" class="barchart"></div>
           </div>
         </div>
       </section>

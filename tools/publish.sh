@@ -15,10 +15,12 @@ set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO"
 
-# Combine all three local Claude environments — pn-main + smartcat + claude-pn — into one
-# burn graph (comma-separated; a missing dir is skipped harmlessly). writes data/stats.json
-# + docs/data/stats.json
-python3 collect.py --claude-dir "$HOME/.claude,$HOME/.claude-smartcat,$HOME/.claude-pn"
+# Every local agent environment on this machine goes into one burn graph. A new
+# environment must be added here, or its usage is silently missing. A missing dir is
+# skipped harmlessly. Writes data/stats.json + docs/data/stats.json
+CLAUDE_DIRS="$HOME/.claude,$HOME/.claude-smartcat,$HOME/.claude-smartcat-3,$HOME/.claude-smartcat-4,$HOME/.pn2"
+CODEX_DIRS="$HOME/.codex,$HOME/.codex-2"
+python3 collect.py --claude-dir "$CLAUDE_DIRS" --codex-dir "$CODEX_DIRS"
 python3 render_hero.py     # writes assets/overview-{light,dark}.svg
 python3 themes.py          # writes docs/themes.css from the active theme
 

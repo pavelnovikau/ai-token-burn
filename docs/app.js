@@ -1,9 +1,9 @@
 /* Token Burn dashboard — client-side render from data/stats.json.
-   Tabs Claude<->Codex, window All/30d/7d, Overview/Models, subagent toggle.
+   Tabs All/Claude/Codex, window All/365d/30d/7d, Overview/Models, subagent toggle.
    All windowed metrics recompute from daily[] (Σdaily == overview, verified). */
 'use strict';
 
-const state = { tool: 'claude', window: 'all', view: 'overview', subagents: false };
+const state = { tool: 'all', window: 'all', view: 'overview', subagents: false };
 let DATA = null;
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -60,6 +60,42 @@ function fmtDate(s, withDow) {
   return (withDow ? dow + ' ' : '') + mon + ' ' + d.getUTCDate();
 }
 
+/* ---- combined source ---------------------------------------------------- */
+// "All" is derived in the browser: Claude and Codex rows summed per day, in the same
+// shape as a single tool, so every panel renders it without special cases.
+function combineTools(tools) {
+  const byDate = {}, hourCounts = {}, models = {};
+  const KEYS = ['tokens', 'messages', 'sessions', 'subTokens', 'subMessages', 'subSessions'];
+  for (const t of tools) {
+    for (const d of t.daily) {
+      const r = byDate[d.date] || (byDate[d.date] = { date: d.date, byModel: {} });
+      for (const k of KEYS) r[k] = (r[k] || 0) + (d[k] || 0);
+      for (const m in d.byModel) r.byModel[m] = (r.byModel[m] || 0) + d.byModel[m];
+    }
+    for (const h in t.hourCounts) hourCounts[h] = (hourCounts[h] || 0) + t.hourCounts[h];
+    for (const m of t.models) {
+      const r = models[m.model] || (models[m.model] = { model: m.model });
+      for (const k of ['in', 'out', 'cacheRead', 'cacheCreation', 'total']) r[k] = (r[k] || 0) + (m[k] || 0);
+    }
+  }
+  const daily = Object.values(byDate).sort((a, b) => a.date < b.date ? -1 : 1);
+  const dates = daily.map(d => d.date);
+  const s = computeStreaks(dates, dates[dates.length - 1] || '');
+  const hours = Object.keys(hourCounts).map(Number).sort((a, b) => a - b);
+  const pick = (k, better) => tools.map(t => t.overview[k]).filter(Boolean).reduce((a, b) => !a || better(b, a) ? b : a, null);
+  return {
+    daily, hourCounts, models: Object.values(models),
+    subagents: tools.map(t => t.subagents).find(Boolean),
+    overview: {
+      totalTokens: daily.reduce((n, d) => n + d.tokens, 0),
+      currentStreak: s.cur, longestStreak: s.longest,
+      peakHour: hours.length ? hours.reduce((a, h) => hourCounts[h] > hourCounts[a] ? h : a) : null,
+      firstSessionDate: pick('firstSessionDate', (b, a) => b < a),
+      lastSessionDate: pick('lastSessionDate', (b, a) => b > a),
+    },
+  };
+}
+
 /* ---- windowing --------------------------------------------------------- */
 // "Now" in the daily-date (local) frame = the latest active day across BOTH
 // tools. Window cutoffs and the windowed current-streak anchor to this, so
@@ -75,12 +111,26 @@ function nowAnchor() {
   return mx;
 }
 
+const WINDOW_DAYS = { '365d': 365, '30d': 30, '7d': 7 };
+
+// Every calendar day of the window, idle days included, starting no earlier than the
+// tool's first recorded day: an average over days before any data would be too low.
+function calendarDays(tool) {
+  const daily = DATA[tool].daily, anchor = nowAnchor();
+  if (!daily.length) return [];
+  let start = daily[0].date;
+  if (state.window !== 'all') {
+    const cutoff = iso(addDays(parseDay(anchor), -(WINDOW_DAYS[state.window] - 1)));
+    if (cutoff > start) start = cutoff;
+  }
+  return Array.from({ length: dayDiff(anchor, start) + 1 }, (_, i) => iso(addDays(parseDay(start), i)));
+}
+
 function windowedDaily(tool) {
   const daily = DATA[tool].daily;
   if (!daily.length || state.window === 'all') return daily;
   const anchor = nowAnchor() || daily[daily.length - 1].date;
-  const span = state.window === '7d' ? 7 : 30;
-  const cutoff = addDays(parseDay(anchor), -(span - 1));
+  const cutoff = addDays(parseDay(anchor), -(WINDOW_DAYS[state.window] - 1));
   return daily.filter(d => parseDay(d.date) >= cutoff);
 }
 
@@ -93,7 +143,9 @@ function computeStreaks(dates, anchor) {
     run = dayDiff(sorted[i], sorted[i - 1]) === 1 ? run + 1 : 1;
     longest = Math.max(longest, run);
   }
+  // like the collector: a streak survives an idle anchor day and breaks after a whole one
   let cur = 0, d = parseDay(anchor);
+  if (!set.has(iso(d))) d = addDays(d, -1);
   while (set.has(iso(d))) { cur++; d = addDays(d, -1); }
   return { cur, longest };
 }
@@ -112,10 +164,13 @@ function computeMetrics(tool) {
   const streaks = allWindow
     ? { cur: ov.currentStreak, longest: ov.longestStreak }
     : computeStreaks(wd.map(d => d.date), nowAnchor() || (wd.length ? wd[wd.length - 1].date : ''));
-  const hasSub = tool === 'claude' && !!DATA.claude.subagents;
+  const hasSub = !!DATA[tool].subagents;
   const showSub = hasSub && state.subagents;
+  const days = calendarDays(tool);
   return {
-    wd, ov, hasSub, showSub,
+    wd, ov, hasSub, showSub, days,
+    avg: days.length ? m.tokens / days.length : 0,
+    avgActive: wd.length ? m.tokens / wd.length : 0,
     tokens: m.tokens,
     sessions: m.sess + (showSub ? m.subSess : 0),
     messages: m.msgs + (showSub ? m.subMsg : 0),
@@ -135,6 +190,7 @@ function renderTiles(M) {
     ? `incl. ${humanTokens(M.subTok)} subagent (${(100 * M.subTok / M.tokens).toFixed(0)}%)` : '';
   const tiles = [
     { k: 'Total tokens', v: humanTokens(M.tokens), accent: true, x: `${intc(M.tokens)} tokens`, x2: subCap },
+    { k: 'Avg tokens per day', v: humanTokens(M.avg), x: `over ${intc(M.days.length)} calendar days`, x2: `${humanTokens(M.avgActive)} per active day` },
     { k: 'Sessions', v: intc(M.sessions), x: M.showSub ? 'main + subagents' : '' },
     { k: 'Messages', v: intc(M.messages), x: M.showSub ? 'main + subagents' : '' },
     { k: 'Active days', v: intc(M.activeDays) },
@@ -254,9 +310,12 @@ function renderBars(M) {
   if (!wd.length) { $('#bars-sub').textContent = ''; return; }
   const max = Math.max(...wd.map(d => d.tokens));
   const peak = wd.reduce((a, d) => d.tokens > a.tokens ? d : a, wd[0]);
-  $('#bars-sub').textContent = `${wd.length} days · peak ${humanTokens(peak.tokens)} (${fmtDate(peak.date)})`;
+  $('#bars-sub').textContent = `${wd.length} active days · peak ${humanTokens(peak.tokens)} (${fmtDate(peak.date)})`;
   const scale = t => max > 0 ? Math.sqrt(t) / Math.sqrt(max) * 100 : 0;
-  for (const d of wd) {
+  // one bar per calendar day, so dates line up with the average chart below
+  const byDate = {}; for (const d of wd) byDate[d.date] = d;
+  for (const date of M.days) {
+    const d = byDate[date] || { date, tokens: 0 };
     const bar = el('div', 'bar');
     bar.style.height = Math.max(1, scale(d.tokens)) + '%';
     if (M.showSub && d.subTokens) {
@@ -268,6 +327,38 @@ function renderBars(M) {
       + (d.subTokens ? `<br>${humanTokens(d.subTokens)} subagents` : '');
     root.appendChild(bar);
   }
+  fitBars(root, M.days.length);
+}
+
+// Long ranges shrink to fit on wide screens; where they still overflow, show the latest days.
+function fitBars(root, n) {
+  root.classList.toggle('dense', n > 120);
+  root.scrollLeft = root.scrollWidth;
+}
+
+/* ---- average per day --------------------------------------------------- */
+// Trailing 7-day mean over calendar days, idle days counted as zero. Days before the
+// window still feed the first bars; the first week of data averages what exists.
+function renderAverage(tool, M) {
+  const root = $('#avgchart'); root.innerHTML = '';
+  if (!M.days.length) { $('#avg-sub').textContent = ''; return; }
+  const tokens = {}; for (const d of DATA[tool].daily) tokens[d.date] = d.tokens;
+  const first = DATA[tool].daily[0].date;
+  const rows = M.days.map(date => {
+    const n = Math.min(7, dayDiff(date, first) + 1);
+    let sum = 0;
+    for (let i = 0; i < n; i++) sum += tokens[iso(addDays(parseDay(date), -i))] || 0;
+    return { date, avg: sum / n, n };
+  });
+  const max = Math.max(...rows.map(r => r.avg));
+  $('#avg-sub').textContent = `7-day average · now ${humanTokens(rows[rows.length - 1].avg)} · ${windowLabel()} ${humanTokens(M.avg)}`;
+  for (const r of rows) {
+    const bar = el('div', 'bar');
+    bar.style.height = Math.max(1, max > 0 ? Math.sqrt(r.avg / max) * 100 : 0) + '%';
+    bar.dataset.tip = `<b>${fmtDate(r.date, true)}</b><br>${humanTokens(r.avg)} tokens per day<br>average of ${r.n} ${r.n === 1 ? 'day' : 'days'}`;
+    root.appendChild(bar);
+  }
+  fitBars(root, rows.length);
 }
 
 /* ---- models ------------------------------------------------------------ */
@@ -313,7 +404,7 @@ function renderModels(tool, M) {
   for (const [name, v] of entries) {
     root.appendChild(modelRow(name, v, maxV, total, allWindow ? detailByModel[name] : null));
   }
-  // subagent models (Claude, all-time only — no per-day subagent byModel)
+  // subagent models (Claude and All, all-time only — no per-day subagent byModel)
   if (M.showSub && allWindow && DATA[tool].subagents) {
     const sub = DATA[tool].subagents;
     root.appendChild(el('div', 'model-group-label', `Subagents · ${humanTokens(sub.totalTokens)} tokens`));
@@ -325,12 +416,12 @@ function renderModels(tool, M) {
   }
 }
 
-const windowLabel = () => ({ all: 'all-time', '30d': 'last 30 days', '7d': 'last 7 days' }[state.window]);
+const windowLabel = () => ({ all: 'all-time', '365d': 'last 365 days', '30d': 'last 30 days', '7d': 'last 7 days' }[state.window]);
 
 /* ---- top-level render -------------------------------------------------- */
 function render() {
   const tool = state.tool;
-  // subagent toggle only applies to Claude
+  // subagent data exists only for Claude, so the toggle hides on Codex
   const toggle = $('#sub-toggle');
   if (tool === 'codex') { toggle.hidden = true; state.subagents = false; $('#sub-check').checked = false; }
   else toggle.hidden = false;
@@ -344,6 +435,7 @@ function render() {
     renderHeatmap(M);
     renderHours(tool);
     renderBars(M);
+    renderAverage(tool, M);
   } else {
     renderModels(tool, M);
   }
@@ -354,7 +446,7 @@ function render() {
     ? `${prettyTool(tool)}: ${fmtDate(fsd)} ${parseDay(fsd).getUTCFullYear()} → ${fmtDate(lsd)} · ${windowLabel()}`
     : `${prettyTool(tool)}: no usage recorded`;
 }
-const prettyTool = t => t === 'claude' ? 'Claude Code' : 'Codex';
+const prettyTool = t => ({ all: 'Claude Code + Codex', claude: 'Claude Code', codex: 'Codex' }[t]);
 
 /* ---- controls ---------------------------------------------------------- */
 function wireSegments() {
@@ -392,7 +484,8 @@ async function boot() {
     $('#combined-total').textContent = 'failed to load stats.json';
     console.error(err); return;
   }
-  const combined = DATA.claude.overview.totalTokens + DATA.codex.overview.totalTokens;
+  DATA.all = combineTools([DATA.claude, DATA.codex]);
+  const combined = DATA.all.overview.totalTokens;
   $('#combined-total').textContent = `${humanTokens(combined)} tokens burned`;
   const g = DATA.generatedAt ? DATA.generatedAt.slice(0, 10) : '';
   $('#generated').textContent = g ? `updated ${fmtDate(g)} ${parseDay(g).getUTCFullYear()}` : '';

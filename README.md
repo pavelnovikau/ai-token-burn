@@ -15,8 +15,12 @@ heatmap) and extends them to Codex.
 
 | Tool | Source |
 |------|--------|
-| Claude Code | `~/.claude/projects/**/*.jsonl` (incl. `subagents/agent-*.jsonl`) |
-| Codex | `~/.codex/sessions/**/rollout-*.jsonl` |
+| Claude Code | `<env>/projects/**/*.jsonl` (incl. `subagents/agent-*.jsonl`) |
+| Codex | `<env>/{sessions,archived_sessions}/**/rollout-*.jsonl` and `.jsonl.zst` |
+
+The environments are listed in `tools/publish.sh` (`CLAUDE_DIRS`, `CODEX_DIRS`): add a new
+one there, or its usage is missing from the graph. Codex compresses older rollouts to
+`.jsonl.zst`, so reading them needs the `zstd` command (`brew install zstd`).
 
 Output (`data/stats.json`) is **aggregates only** — counts, tokens, dates, model names,
 hour buckets. No prompt text, no file paths. Safe to publish.

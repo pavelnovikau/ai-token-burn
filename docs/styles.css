@@ -69,7 +69,7 @@ h1 { font-size: 26px; font-weight: 800; letter-spacing: .5px; margin: 0; text-tr
 
 /* tiles ----------------------------------------------------------------- */
 .tiles {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px;
 }
 .tile {
   background: var(--panel); border: var(--border-width) solid var(--stroke);
@@ -89,6 +89,7 @@ h1 { font-size: 26px; font-weight: 800; letter-spacing: .5px; margin: 0; text-tr
   background: var(--panel-2); border: var(--border-width) solid var(--stroke);
   border-radius: calc(14px * var(--radius-scale)); padding: 16px 18px; box-shadow: var(--shadow);
 }
+.grid > .panel { min-width: 0; }  /* wide charts scroll inside, not the page */
 .panel-wide { grid-column: 1 / -1; }
 .panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
 .panel-head h2 { font-size: 14px; font-weight: 700; margin: 0; letter-spacing: .2px; text-transform: var(--ut); }
@@ -115,6 +116,9 @@ h1 { font-size: 26px; font-weight: 800; letter-spacing: .5px; margin: 0; text-tr
 /* daily bar chart ------------------------------------------------------- */
 .barchart { display: flex; align-items: flex-end; gap: 2px; height: 150px; overflow-x: auto; }
 .barchart .bar { flex: 1 0 6px; background: var(--bar); border-radius: calc(2px * var(--radius-scale)) calc(2px * var(--radius-scale)) 0 0; min-height: 1px; opacity: .8; }
+/* long ranges: let bars shrink so the whole range fits without scrolling */
+.barchart.dense { gap: 1px; }
+.barchart.dense .bar { flex: 1 1 0; min-width: 1px; }
 .barchart .bar:hover { opacity: 1; }
 .barchart .bar .subseg { display: block; width: 100%; background: var(--text); opacity: .35; border-radius: 0 0 calc(2px * var(--radius-scale)) calc(2px * var(--radius-scale)); }
 
@@ -153,6 +157,7 @@ h1 { font-size: 26px; font-weight: 800; letter-spacing: .5px; margin: 0; text-tr
 /* responsive ------------------------------------------------------------ */
 @media (max-width: 720px) {
   .tiles { grid-template-columns: repeat(2, 1fr); }
+  .tile.accent { grid-column: 1 / -1; }
   .grid { grid-template-columns: 1fr; }
   .model-row { grid-template-columns: 110px 1fr; }
   .model-row .vals { grid-column: 2; text-align: left; }

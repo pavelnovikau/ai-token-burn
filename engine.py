@@ -24,6 +24,8 @@ Fidelity notes:
 from __future__ import annotations
 import json
 import os
+import subprocess
+from concurrent.futures import ProcessPoolExecutor
 import re
 from datetime import datetime, timedelta
 
@@ -122,13 +124,101 @@ def _claude_transcripts(projects_dir: str) -> list[str]:
     return sorted(files)
 
 
-def _codex_rollouts(sessions_dir: str) -> list[str]:
-    out: list[str] = []
-    for root, _dirs, files in os.walk(sessions_dir):
-        for n in files:
-            if n.startswith("rollout-") and n.endswith(".jsonl"):
-                out.append(os.path.join(root, n))
-    return sorted(out)
+def _codex_rollouts(codex_dirs: list[str]) -> list[str]:
+    """Every rollout under sessions/ and archived_sessions/ of each Codex home.
+
+    Codex compresses older rollouts in place (rollout-*.jsonl -> rollout-*.jsonl.zst) and
+    moves archived threads to archived_sessions/. A rollout present in more than one form
+    or place is counted once, preferring the uncompressed file.
+    """
+    found: dict[str, str] = {}
+    for home in codex_dirs:
+        for sub in ("sessions", "archived_sessions"):
+            for root, _dirs, files in os.walk(os.path.join(home, sub)):
+                for n in files:
+                    if not n.startswith("rollout-") or not n.endswith((".jsonl", ".jsonl.zst")):
+                        continue
+                    key = n[:-4] if n.endswith(".zst") else n
+                    if key not in found or found[key].endswith(".zst"):
+                        found[key] = os.path.join(root, n)
+    return sorted(found.values())
+
+
+# Only these events matter for the stats. Rollouts run to gigabytes of tool output, so
+# lines without a marker are skipped before the JSON parse.
+_CODEX_MARKERS = re.compile(rb'"(?:token_count|user_message|agent_message|UserMessage|AgentMessage'
+                            rb'|turn_context|session_meta)"')
+
+
+def _codex_entries(path: str) -> list[dict]:
+    """Relevant entries of one rollout (.jsonl or .jsonl.zst), plus the first timestamped
+    one. A failed decompression raises: silently skipping compressed logs would freeze
+    the Codex stats without anyone noticing."""
+    out: list[dict] = []
+    proc = None
+    if path.endswith(".zst"):
+        proc = subprocess.Popen(["zstd", "-dcq", "--", path], stdout=subprocess.PIPE)
+        fh = proc.stdout
+    else:
+        try:
+            fh = open(path, "rb")
+        except OSError:
+            return out
+    have_ts = False
+    with fh:
+        for line in fh:
+            if have_ts and not _CODEX_MARKERS.search(line):
+                continue
+            try:
+                obj = json.loads(line.decode("utf-8", "replace"), parse_constant=_reject_nonfinite)
+            except ValueError:
+                continue
+            if isinstance(obj, dict):
+                have_ts = have_ts or isinstance(obj.get("timestamp"), str)
+                out.append(obj)
+    if proc is not None and proc.wait() != 0:
+        raise RuntimeError(f"zstd failed on {path}")
+    return out
+
+
+def _codex_session(path: str) -> "tuple | None":
+    """(first timestamp, model, message count, final token usage) of one rollout, or None
+    if it holds no messages (matching the Claude session rule).
+
+    Messages are `user_message`/`agent_message` events in older Codex versions and
+    `item_completed` events carrying a UserMessage/AgentMessage item in newer ones. If a
+    rollout has both, they describe the same messages, so take the larger count.
+    """
+    sess_first = model = None
+    legacy = items = 0
+    best_total, best_total_val = None, -1
+    for o in _codex_entries(path):
+        ts = o.get("timestamp")
+        if sess_first is None and isinstance(ts, str):
+            sess_first = ts
+        payload = o.get("payload") or {}
+        if not isinstance(payload, dict):
+            continue
+        etype = o.get("type")
+        if etype == "turn_context" and model is None and payload.get("model"):
+            model = payload["model"]
+        elif etype == "session_meta" and model is None:
+            model = payload.get("model") or (payload.get("payload") or {}).get("model")
+        elif etype == "event_msg":
+            pt = payload.get("type")
+            if pt in ("user_message", "agent_message"):
+                legacy += 1
+            elif pt == "item_completed":
+                if (payload.get("item") or {}).get("type") in ("UserMessage", "AgentMessage"):
+                    items += 1
+            elif pt == "token_count":
+                tot = (payload.get("info") or {}).get("total_token_usage")
+                if isinstance(tot, dict):
+                    tv = _int(tot.get("total_tokens"))
+                    if tv >= best_total_val:
+                        best_total_val, best_total = tv, tot
+    msgs = max(legacy, items)
+    return (sess_first, model or "unknown", msgs, best_total) if msgs else None
 
 
 def _streaks(active_dates: set[str]) -> dict:
@@ -185,6 +275,31 @@ def _models_list(usage: dict) -> list[dict]:
     return sorted(rows, key=lambda r: (-r["total"], r["model"]))  # stable, deterministic
 
 
+def _claude_session(path: str) -> "tuple | None":
+    """(is_sub, first timestamp, message count, {model: usage bucket}) of one transcript."""
+    msgs = [e for e in _parse_jsonl(path, _CLAUDE_EXTRA_SPLIT) if e.get("type") in ("user", "assistant")]
+    is_sub = f"{os.sep}subagents{os.sep}" in path
+    kept = msgs if is_sub else [e for e in msgs if not e.get("isSidechain")]
+    if not kept:
+        return None
+    usage_by_model: dict[str, dict] = {}
+    for e in kept:
+        if e.get("type") != "assistant":
+            continue
+        usage = (e.get("message") or {}).get("usage")
+        if not isinstance(usage, dict):
+            continue
+        model = (e.get("message") or {}).get("model") or "unknown"
+        if model == SYNTHETIC:
+            continue
+        bucket = usage_by_model.setdefault(model, _new_model_bucket())
+        bucket["inputTokens"] += _int(usage.get("input_tokens"))
+        bucket["outputTokens"] += _int(usage.get("output_tokens"))
+        bucket["cacheReadInputTokens"] += _int(usage.get("cache_read_input_tokens"))
+        bucket["cacheCreationInputTokens"] += _int(usage.get("cache_creation_input_tokens"))
+    return is_sub, kept[0].get("timestamp"), len(kept), usage_by_model
+
+
 def compute_claude(claude_dir: str | None = None, since_days: int | None = None) -> dict:
     """Aggregate Claude Code usage. `since_days` caps history (None = all on disk)."""
     raw = claude_dir or os.environ.get("CLAUDE_CONFIG_DIR") or "~/.claude"
@@ -195,7 +310,6 @@ def compute_claude(claude_dir: str | None = None, since_days: int | None = None)
                     for p in raw.split(",") if p.strip()]
     floor = ((datetime.now().astimezone() - timedelta(days=since_days)).strftime("%Y-%m-%d")
              if since_days is not None else None)
-    sub_marker = f"{os.sep}subagents{os.sep}"
 
     sessions = messages = sub_sessions = sub_messages = 0
     first_ts = last_ts = None
@@ -207,16 +321,13 @@ def compute_claude(claude_dir: str | None = None, since_days: int | None = None)
     daily_model: dict[str, dict] = {}        # date -> {model: in+out}       (app-identical, incl subagent)
     daily_model_sub: dict[str, dict] = {}    # subagent-only
 
-    for path in (p for pd in project_dirs for p in _claude_transcripts(pd)):
-        entries = _parse_jsonl(path, _CLAUDE_EXTRA_SPLIT)
-        msgs = [e for e in entries if e.get("type") in ("user", "assistant")]
-        if not msgs:
+    paths = [p for pd in project_dirs for p in _claude_transcripts(pd)]
+    with ProcessPoolExecutor(max_workers=4) as pool:
+        parsed = list(pool.map(_claude_session, paths, chunksize=8))
+    for sess in parsed:
+        if sess is None:
             continue
-        is_sub = sub_marker in path
-        kept = msgs if is_sub else [e for e in msgs if not e.get("isSidechain")]
-        if not kept:
-            continue
-        ts0 = kept[0].get("timestamp")
+        is_sub, ts0, n_msgs, usage_by_model = sess
         try:
             date, hour = _local_date_hour(ts0)
         except (ValueError, TypeError):
@@ -226,15 +337,15 @@ def compute_claude(claude_dir: str | None = None, since_days: int | None = None)
 
         if is_sub:
             sub_sessions += 1
-            sub_messages += len(kept)
+            sub_messages += n_msgs
             d = daily_sub.setdefault(date, {"messages": 0, "sessions": 0})
-            d["messages"] += len(kept)
+            d["messages"] += n_msgs
             d["sessions"] += 1
         else:
             sessions += 1
-            messages += len(kept)
+            messages += n_msgs
             d = daily_act.setdefault(date, {"messages": 0, "sessions": 0})
-            d["messages"] += len(kept)
+            d["messages"] += n_msgs
             d["sessions"] += 1
             hour_counts[hour] = hour_counts.get(hour, 0) + 1
             if first_ts is None or ts0 < first_ts:
@@ -242,35 +353,16 @@ def compute_claude(claude_dir: str | None = None, since_days: int | None = None)
             if last_ts is None or ts0 > last_ts:
                 last_ts = ts0
 
-        for e in kept:
-            if e.get("type") != "assistant":
-                continue
-            usage = (e.get("message") or {}).get("usage")
-            if not isinstance(usage, dict):
-                continue
-            model = (e.get("message") or {}).get("model") or "unknown"
-            if model == SYNTHETIC:
-                continue
-            i, o = _int(usage.get("input_tokens")), _int(usage.get("output_tokens"))
-            cr, cc = _int(usage.get("cache_read_input_tokens")), _int(usage.get("cache_creation_input_tokens"))
-            bucket = model_usage.setdefault(model, _new_model_bucket())
-            bucket["inputTokens"] += i
-            bucket["outputTokens"] += o
-            bucket["cacheReadInputTokens"] += cr
-            bucket["cacheCreationInputTokens"] += cc
-            burn = i + o
-            if burn > 0:
-                daily_model.setdefault(date, {})
-                daily_model[date][model] = daily_model[date].get(model, 0) + burn
-            if is_sub:
-                sb = model_usage_sub.setdefault(model, _new_model_bucket())
-                sb["inputTokens"] += i
-                sb["outputTokens"] += o
-                sb["cacheReadInputTokens"] += cr
-                sb["cacheCreationInputTokens"] += cc
+        for model, used in usage_by_model.items():
+            targets = [(model_usage, daily_model)] + ([(model_usage_sub, daily_model_sub)] if is_sub else [])
+            burn = used["inputTokens"] + used["outputTokens"]
+            for totals, by_day in targets:
+                bucket = totals.setdefault(model, _new_model_bucket())
+                for k, v in used.items():
+                    bucket[k] += v
                 if burn > 0:
-                    daily_model_sub.setdefault(date, {})
-                    daily_model_sub[date][model] = daily_model_sub[date].get(model, 0) + burn
+                    day = by_day.setdefault(date, {})
+                    day[model] = day.get(model, 0) + burn
 
     # Active days / streaks count NON-subagent days only (matches the app's `r` set).
     active = set(daily_act)
@@ -315,7 +407,7 @@ def compute_claude(claude_dir: str | None = None, since_days: int | None = None)
 
 
 def compute_codex(codex_dir: str | None = None, since_days: int | None = None) -> dict:
-    """Aggregate OpenAI Codex CLI usage from ~/.codex/sessions/**/rollout-*.jsonl.
+    """Aggregate OpenAI Codex CLI usage from Codex rollouts (.jsonl and .jsonl.zst).
 
     Codex resends full context each turn, so per-event `last_token_usage` is not a clean
     delta — the authoritative session total is the `token_count` event with the largest
@@ -328,8 +420,9 @@ def compute_codex(codex_dir: str | None = None, since_days: int | None = None) -
     Sessions are single-model in practice (verified across all rollouts); tokens are
     attributed to the session's model.
     """
-    codex_dir = os.path.expanduser(codex_dir or os.environ.get("CODEX_HOME") or "~/.codex")
-    sessions_dir = os.path.join(codex_dir, "sessions")
+    raw = codex_dir or os.environ.get("CODEX_HOME") or "~/.codex"
+    # Comma-separated list of Codex homes, same convention as compute_claude.
+    codex_dirs = [os.path.expanduser(p.strip()) for p in raw.split(",") if p.strip()]
     floor = ((datetime.now().astimezone() - timedelta(days=since_days)).strftime("%Y-%m-%d")
              if since_days is not None else None)
 
@@ -340,50 +433,25 @@ def compute_codex(codex_dir: str | None = None, since_days: int | None = None) -
     daily: dict[str, dict] = {}
     daily_model: dict[str, dict] = {}
 
-    for path in _codex_rollouts(sessions_dir):
-        entries = _parse_jsonl(path, None)  # standard JSONL — no U+2028/U+2029 splitting
-        if not entries:
+    # Tens of gigabytes of logs: parse files in parallel, merge results in path order.
+    with ProcessPoolExecutor(max_workers=4) as pool:
+        parsed = list(pool.map(_codex_session, _codex_rollouts(codex_dirs), chunksize=8))
+    for sess in parsed:
+        if sess is None:
             continue
-        sess_first = model = None
-        umsg = amsg = 0
-        best_total, best_total_val = None, -1
-        for o in entries:
-            ts = o.get("timestamp")
-            if sess_first is None and isinstance(ts, str):
-                sess_first = ts
-            payload = o.get("payload") or {}
-            etype = o.get("type")
-            if etype == "turn_context" and model is None and payload.get("model"):
-                model = payload["model"]
-            elif etype == "session_meta" and model is None:
-                model = payload.get("model") or (payload.get("payload") or {}).get("model")
-            elif etype == "event_msg":
-                pt = payload.get("type")
-                if pt == "user_message":
-                    umsg += 1
-                elif pt == "agent_message":
-                    amsg += 1
-                elif pt == "token_count":
-                    tot = (payload.get("info") or {}).get("total_token_usage")
-                    if isinstance(tot, dict):
-                        tv = _int(tot.get("total_tokens"))
-                        if tv >= best_total_val:
-                            best_total_val, best_total = tv, tot
-        if umsg + amsg == 0:  # require >=1 message, matching the Claude session rule
-            continue
+        sess_first, model, msgs, best_total = sess
         try:
             date, hour = _local_date_hour(sess_first)
         except (ValueError, TypeError):
             continue
         if floor is not None and date < floor:
             continue
-        model = model or "unknown"
 
         sessions += 1
-        messages += umsg + amsg
+        messages += msgs
         d = daily.setdefault(date, {"messages": 0, "sessions": 0})
         d["sessions"] += 1
-        d["messages"] += umsg + amsg
+        d["messages"] += msgs
         hour_counts[hour] = hour_counts.get(hour, 0) + 1
         if first_ts is None or sess_first < first_ts:
             first_ts = sess_first

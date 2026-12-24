@@ -11,6 +11,8 @@ Merge rule (per tool):
 - daily[]: union by date, keeping the row with the larger `tokens`. A past day is
   immutable once it ends, so a partially-pruned recompute is smaller and the
   retained snapshot wins; today's row is still growing, so the fresh row wins.
+  Session and message counts keep the larger value of the two rows: Codex drops
+  message events when it compacts an old rollout, while its token totals survive.
 - overview totals are RE-DERIVED from the merged daily[] (so Σdaily == overview
   stays true, which the SPA and hero both rely on).
 - hourCounts / models / subagents hold data not present in daily[] (hour-of-day
@@ -94,8 +96,14 @@ def _merge_tool(old_t, fresh_t, today: date):
     by_date = {d["date"]: d for d in old_t.get("daily", [])}
     for d in fresh_t["daily"]:
         cur = by_date.get(d["date"])
-        if cur is None or d["tokens"] >= cur["tokens"]:
+        if cur is None:
             by_date[d["date"]] = d
+            continue
+        row = dict(d if d["tokens"] >= cur["tokens"] else cur)
+        for k in ("sessions", "messages", "subSessions", "subMessages"):
+            if k in d or k in cur:
+                row[k] = max(d.get(k, 0), cur.get(k, 0))
+        by_date[d["date"]] = row
     daily = [by_date[k] for k in sorted(by_date)]
 
     # 2. re-derive overview from the merged daily

@@ -37,8 +37,8 @@ def main() -> None:
     ap.add_argument("--out", default=_DEFAULT_OUT, help="output path")
     ap.add_argument("--claude-dir", default=None,
                     help="override ~/.claude; comma-separated for multiple envs "
-                         "(e.g. ~/.claude,~/.claude-smartcat,~/.claude-pn)")
-    ap.add_argument("--codex-dir", default=None, help="override ~/.codex")
+                         "(e.g. ~/.claude,~/.claude-smartcat)")
+    ap.add_argument("--codex-dir", default=None, help="override ~/.codex; comma-separated for multiple homes")
     ap.add_argument("--fresh", action="store_true",
                     help="ignore the existing snapshot — full recompute, no accumulation")
     args = ap.parse_args()
