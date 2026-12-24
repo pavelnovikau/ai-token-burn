@@ -10,7 +10,7 @@ import os
 from datetime import date, datetime, timezone
 
 import accumulate
-import engine
+import burn
 
 _ROOT = os.path.dirname(os.path.abspath(__file__))
 # Default output sits next to this script (repo/data/stats.json), so a launchd job that
@@ -47,11 +47,11 @@ def main() -> None:
     fresh = {
         "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         # Minutes east of UTC of the machine that bucketed hourCounts/peakHour
-        # into local hours (engine.py uses .astimezone()). The dashboard rotates
+        # into local hours (the collector uses .astimezone()). The dashboard rotates
         # the hour histogram to the viewer's own timezone using this offset.
         "tzOffsetMinutes": int(datetime.now().astimezone().utcoffset().total_seconds() // 60),
-        "claude": engine.compute_claude(args.claude_dir),
-        "codex": engine.compute_codex(args.codex_dir),
+        "claude": burn.compute_claude(args.claude_dir),
+        "codex": burn.compute_codex(args.codex_dir),
     }
 
     # Accumulate onto the previously published snapshot so days already captured
@@ -74,10 +74,10 @@ def main() -> None:
     for tool in ("claude", "codex"):
         o = stats[tool]["overview"]
         print(f"{tool:7s} {o['sessions']:>5} sessions  {o['messages']:>7} msgs  "
-              f"{o['totalTokens']/1e6:>7.1f}M tokens  {o['activeDays']:>3} active days  "
+              f"{o['totalTokens']/1e9:>7.1f}B tokens  {o['activeDays']:>3} active days  "
               f"streak {o['currentStreak']}/{o['longestStreak']}  fav {o['favoriteModel']}")
     combined = stats["claude"]["overview"]["totalTokens"] + stats["codex"]["overview"]["totalTokens"]
-    print(f"combined burn: {combined/1e6:.1f}M tokens  ->  {args.out}")
+    print(f"combined burn: {combined/1e9:.1f}B tokens  ->  {args.out}")
 
 
 if __name__ == "__main__":

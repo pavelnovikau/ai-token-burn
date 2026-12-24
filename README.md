@@ -1,10 +1,9 @@
 # ai-token-burn
 
 A token **burn-rate graph** for your GitHub profile — like the contribution calendar,
-but for your **Claude Code** and **Codex** usage. It mirrors the stats the Claude
-desktop app shows in its "What's up next" panel (sessions, messages, total tokens,
-active days, streaks, peak hour, favorite model, per-model in/out, and the daily token
-heatmap) and extends them to Codex.
+but for your **Claude Code** and **Codex** usage: total tokens, daily average, sessions,
+messages, active days, streaks, peak hour, favorite model, token types, per-model totals
+and a daily heatmap, for each tool and for both together.
 
 > **Why local?** Your real usage lives only in local logs. Claude Code (Max/Pro) and
 > Codex (ChatGPT) bill via subscription, and the Anthropic/OpenAI *usage APIs* only
@@ -25,7 +24,7 @@ one there, or its usage is missing from the graph. Codex compresses older rollou
 Output (`data/stats.json`) is **aggregates only** — counts, tokens, dates, model names,
 hour buckets. No prompt text, no file paths. Safe to publish.
 
-## ⚠️ Claude Code silently deletes your history (`cleanupPeriodDays`)
+## Claude Code silently deletes your history (`cleanupPeriodDays`)
 
 Claude Code **prunes local transcripts** on a rolling window set by `cleanupPeriodDays`,
 which **defaults to 30 days** — older `~/.claude/projects/**/*.jsonl` files are deleted on
@@ -40,8 +39,7 @@ Two independent things protect you going forward:
    previously published `stats.json` (union of days; the higher-token row per day wins), so
    once a day is captured it is never lost, even after its transcript is pruned. Run it at
    least once per retention window — the daily launchd job does — and the dashboard only
-   ever grows. Trade-off: accumulated totals can **exceed** what the Claude app shows, since
-   the app also only sees the un-pruned window.
+   ever grows.
 2. **The raw transcripts** — if you want the actual conversations kept on disk (to re-read
    or search later), raise the limit in `~/.claude/settings.json`:
 
@@ -52,32 +50,38 @@ Two independent things protect you going forward:
    Disk heads-up: heavy use writes on the order of **~20 MB/day (~7 GB/year)** of Claude
    transcripts, so pick a window that fits your disk rather than an unbounded one.
 
-## Fidelity: reimplement **and** verify
+## How tokens are counted
 
-The Claude engine (`engine.py`) is a clean-room reimplementation of the app's `/stats`
-computation — *not* a copy of Anthropic's code. It has been validated **byte-for-byte**
-against the app's actual extracted code: every displayed metric matches exactly.
+`burn.py` produces every published number.
 
-(`engine.py` itself stays 1:1 with the app; the *published* `stats.json` then accumulates
-across runs — see the retention note above — so the dashboard's all-time totals can exceed
-what the app currently displays.)
+- **All token types**: input, output, cache reads and cache writes. In agent work almost
+  all volume is cache reads, so a total without them says little about real usage. The
+  "Token types" panel shows the split.
+- **Each Claude response once**: Claude Code writes one response as several lines that
+  repeat the same usage, and resumed sessions copy earlier responses. Lines are grouped
+  by message id across all files.
+- **Codex by increase**: its counter is cumulative per session, so each event adds only
+  the growth. A subagent can start from its parent's total and a counter can restart from
+  zero inside a session; both are handled, so inherited tokens are not counted again.
+- **Dated by use**: tokens belong to the local day they were spent on. A session belongs
+  to the day it started.
+- **Subagents** are stored apart from main sessions. The toggle changes tokens, models,
+  sessions and messages, for both tools.
 
-Rather than depend on the app's minified internals at runtime (the function names change
-every release), the installed app is used as a **verification oracle**:
+Days whose logs were deleted before December 2026 keep their old rows: input + output
+only, with Claude responses added up line by line. The dashboard shows them as "Not split".
+July and August 2026 logs survive only in part, so the real totals for those months are
+higher than shown.
+
+### Difference from the Claude app
+
+The app's `/stats` leaves out cache tokens and adds up every transcript line, so its
+numbers do not match this dashboard. `engine.compute_claude()` still reproduces the app's
+method, and this script compares it with the installed app:
 
 ```bash
-python3 tools/verify_against_app.py   # extracts the installed app's real EKr, diffs ours
+python3 tools/verify_against_app.py   # needs macOS + Claude.app + Node
 ```
-
-If a Claude update ever changes the algorithm, this fails loudly so the engine can be
-updated — the graph never silently drifts. (Requires macOS + Claude.app + Node; the
-extracted oracle is temp-only and never committed.)
-
-Notable details reproduced: headline **tokens exclude cache** (input+output only); a
-session is dated by its first message's local date; subagent transcripts contribute
-tokens but not sessions/messages (kept in a separate bucket so the dashboard can toggle
-them); line-splitting matches Node's `readline` including **U+2028/U+2029** (which the
-app silently drops).
 
 ## Usage
 

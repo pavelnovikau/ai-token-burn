@@ -52,8 +52,8 @@
         <button data-value="overview" class="on">Overview</button>
         <button data-value="models">Models</button>
       </div>
-      <label class="toggle" id="sub-toggle" title="Subagent transcripts run by Claude Code. Their tokens are always counted (like the Claude app); toggle to also count their sessions &amp; messages.">
-        <input type="checkbox" id="sub-check">
+      <label class="toggle" id="sub-toggle" title="Work done by subagents. Turn off to see main sessions only: tokens, models, sessions and messages all change.">
+        <input type="checkbox" id="sub-check" checked>
         <span>Subagents</span>
       </label>
     </div>
@@ -67,6 +67,12 @@
             <div class="panel-head"><h2>Daily burn</h2><span class="panel-sub" id="heatmap-sub"></span></div>
             <div class="heatmap-scroll"><div id="heatmap" class="heatmap"></div></div>
             <div class="legend" id="legend"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Token types</h2><span class="panel-sub">share of total</span></div>
+            <div id="types" class="types"></div>
+            <p class="panel-sub types-note" id="types-note"></p>
           </div>
 
           <div class="panel">

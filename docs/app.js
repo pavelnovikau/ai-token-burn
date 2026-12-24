@@ -3,7 +3,7 @@
    All windowed metrics recompute from daily[] (Σdaily == overview, verified). */
 'use strict';
 
-const state = { tool: 'all', window: 'all', view: 'overview', subagents: false };
+const state = { tool: 'all', window: 'all', view: 'overview', subagents: true };
 let DATA = null;
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -14,7 +14,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 /* ---- formatting -------------------------------------------------------- */
 function humanTokens(n) {
   n = +n;
-  for (const [d, s] of [[1e9, 'B'], [1e6, 'M'], [1e3, 'K']]) if (Math.abs(n) >= d) return (n / d).toFixed(1) + s;
+  for (const [d, s] of [[1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e3, 'K']]) if (Math.abs(n) >= d) return (n / d).toFixed(1) + s;
   return String(Math.round(n));
 }
 const intc = n => (+n).toLocaleString('en-US');
@@ -64,37 +64,54 @@ function fmtDate(s, withDow) {
 // "All" is derived in the browser: Claude and Codex rows summed per day, in the same
 // shape as a single tool, so every panel renders it without special cases.
 function combineTools(tools) {
-  const byDate = {}, hourCounts = {}, models = {};
-  const KEYS = ['tokens', 'messages', 'sessions', 'subTokens', 'subMessages', 'subSessions'];
+  const byDate = {}, hourCounts = {};
+  const KEYS = ['tokens', 'messages', 'sessions', 'subTokens', 'subMessages', 'subSessions', 'untyped', 'untypedSub'];
   for (const t of tools) {
     for (const d of t.daily) {
-      const r = byDate[d.date] || (byDate[d.date] = { date: d.date, byModel: {} });
+      const r = byDate[d.date] || (byDate[d.date] = { date: d.date, byModel: {}, subByModel: {}, use: {}, subUse: {} });
       for (const k of KEYS) r[k] = (r[k] || 0) + (d[k] || 0);
-      for (const m in d.byModel) r.byModel[m] = (r.byModel[m] || 0) + d.byModel[m];
+      for (const part of ['byModel', 'subByModel']) for (const m in d[part]) r[part][m] = (r[part][m] || 0) + d[part][m];
+      for (const part of ['use', 'subUse']) for (const m in d[part]) addVec(r[part], m, d[part][m]);
     }
     for (const h in t.hourCounts) hourCounts[h] = (hourCounts[h] || 0) + t.hourCounts[h];
-    for (const m of t.models) {
-      const r = models[m.model] || (models[m.model] = { model: m.model });
-      for (const k of ['in', 'out', 'cacheRead', 'cacheCreation', 'total']) r[k] = (r[k] || 0) + (m[k] || 0);
-    }
   }
   const daily = Object.values(byDate).sort((a, b) => a.date < b.date ? -1 : 1);
-  const dates = daily.map(d => d.date);
-  const s = computeStreaks(dates, dates[dates.length - 1] || '');
   const hours = Object.keys(hourCounts).map(Number).sort((a, b) => a - b);
   const pick = (k, better) => tools.map(t => t.overview[k]).filter(Boolean).reduce((a, b) => !a || better(b, a) ? b : a, null);
   return {
-    daily, hourCounts, models: Object.values(models),
-    subagents: tools.map(t => t.subagents).find(Boolean),
+    daily, hourCounts,
     overview: {
-      totalTokens: daily.reduce((n, d) => n + d.tokens, 0),
-      currentStreak: s.cur, longestStreak: s.longest,
       peakHour: hours.length ? hours.reduce((a, h) => hourCounts[h] > hourCounts[a] ? h : a) : null,
       firstSessionDate: pick('firstSessionDate', (b, a) => b < a),
       lastSessionDate: pick('lastSessionDate', (b, a) => b > a),
     },
   };
 }
+
+/* ---- main vs subagents --------------------------------------------------- */
+// One day as the Subagents toggle asks for it: tokens, models, sessions and messages all
+// follow the toggle. types = [input, output, cache read, cache write]; untyped = tokens of
+// days whose logs were gone before the split was recorded.
+function dayView(d) {
+  const sub = state.subagents, byModel = {}, types = [0, 0, 0, 0];
+  const v = { date: d.date, byModel, types,
+    sessions: d.sessions + (sub ? d.subSessions || 0 : 0),
+    messages: d.messages + (sub ? d.subMessages || 0 : 0),
+    subTokens: sub ? d.subTokens || 0 : 0,
+    tokens: d.tokens - (sub ? 0 : d.subTokens || 0),
+    untyped: d.untyped - (sub ? 0 : d.untypedSub) };
+  for (const m in d.byModel) {
+    const x = d.byModel[m] - (sub ? 0 : d.subByModel[m] || 0);
+    if (x > 0) byModel[m] = x;
+  }
+  for (const part of sub ? [d.use, d.subUse] : [d.use])
+    for (const m in part) part[m].forEach((x, i) => { types[i] += x; });
+  return v;
+}
+const addVec = (acc, m, vec) => {
+  const r = acc[m] || (acc[m] = [0, 0, 0, 0]);
+  vec.forEach((x, i) => { r[i] += x; });
+};
 
 /* ---- windowing --------------------------------------------------------- */
 // "Now" in the daily-date (local) frame = the latest active day across BOTH
@@ -151,48 +168,35 @@ function computeStreaks(dates, anchor) {
 }
 
 function computeMetrics(tool) {
-  const wd = windowedDaily(tool), ov = DATA[tool].overview;
-  const m = { tokens: 0, msgs: 0, sess: 0, subTok: 0, subMsg: 0, subSess: 0, byModel: {} };
+  const ov = DATA[tool].overview;
+  const wd = windowedDaily(tool).map(dayView).filter(d => d.tokens || d.sessions || d.messages);
+  const m = { tokens: 0, sessions: 0, messages: 0, subTokens: 0, untyped: 0, untypedDays: 0, byModel: {}, types: [0, 0, 0, 0] };
   for (const d of wd) {
-    m.tokens += d.tokens; m.msgs += d.messages; m.sess += d.sessions;
-    m.subTok += d.subTokens || 0; m.subMsg += d.subMessages || 0; m.subSess += d.subSessions || 0;
+    for (const k of ['tokens', 'sessions', 'messages', 'subTokens', 'untyped']) m[k] += d[k];
+    if (d.untyped) m.untypedDays++;
+    d.types.forEach((x, i) => { m.types[i] += x; });
     for (const k in d.byModel) m.byModel[k] = (m.byModel[k] || 0) + d.byModel[k];
   }
-  let fav = null, favV = -1;
-  for (const k in m.byModel) if (m.byModel[k] > favV) { favV = m.byModel[k]; fav = k; }
-  const allWindow = state.window === 'all';
-  const streaks = allWindow
-    ? { cur: ov.currentStreak, longest: ov.longestStreak }
-    : computeStreaks(wd.map(d => d.date), nowAnchor() || (wd.length ? wd[wd.length - 1].date : ''));
-  const hasSub = !!DATA[tool].subagents;
-  const showSub = hasSub && state.subagents;
+  const favorite = Object.keys(m.byModel).reduce((a, k) => a == null || m.byModel[k] > m.byModel[a] ? k : a, null);
+  const streaks = computeStreaks(wd.map(d => d.date), nowAnchor());
   const days = calendarDays(tool);
   return {
-    wd, ov, hasSub, showSub, days,
+    ...m, wd, ov, days, favorite,
     avg: days.length ? m.tokens / days.length : 0,
     avgActive: wd.length ? m.tokens / wd.length : 0,
-    tokens: m.tokens,
-    sessions: m.sess + (showSub ? m.subSess : 0),
-    messages: m.msgs + (showSub ? m.subMsg : 0),
-    activeDays: wd.length,
-    cur: streaks.cur, longest: streaks.longest,
-    peakHour: ov.peakHour,
-    favorite: fav,
-    subTok: m.subTok, subSess: m.subSess, subMsg: m.subMsg,
-    first: wd.length ? wd[0].date : (ov.firstSessionDate || '').slice(0, 10),
-    last: wd.length ? wd[wd.length - 1].date : (ov.lastSessionDate || '').slice(0, 10),
+    activeDays: wd.length, cur: streaks.cur, longest: streaks.longest, peakHour: ov.peakHour,
   };
 }
 
 /* ---- tiles ------------------------------------------------------------- */
 function renderTiles(M) {
-  const subCap = M.hasSub && M.subTok
-    ? `incl. ${humanTokens(M.subTok)} subagent (${(100 * M.subTok / M.tokens).toFixed(0)}%)` : '';
+  const subCap = !state.subagents ? 'without subagents'
+    : M.subTokens ? `incl. ${humanTokens(M.subTokens)} subagents (${(100 * M.subTokens / M.tokens).toFixed(0)}%)` : '';
   const tiles = [
     { k: 'Total tokens', v: humanTokens(M.tokens), accent: true, x: `${intc(M.tokens)} tokens`, x2: subCap },
     { k: 'Avg tokens per day', v: humanTokens(M.avg), x: `over ${intc(M.days.length)} calendar days`, x2: `${humanTokens(M.avgActive)} per active day` },
-    { k: 'Sessions', v: intc(M.sessions), x: M.showSub ? 'main + subagents' : '' },
-    { k: 'Messages', v: intc(M.messages), x: M.showSub ? 'main + subagents' : '' },
+    { k: 'Sessions', v: intc(M.sessions), x: state.subagents ? 'main + subagents' : 'main only' },
+    { k: 'Messages', v: intc(M.messages), x: state.subagents ? 'main + subagents' : 'main only' },
     { k: 'Active days', v: intc(M.activeDays) },
     { k: 'Current streak', v: M.cur + ' <small>days</small>' },
     { k: 'Longest streak', v: M.longest + ' <small>days</small>' },
@@ -270,7 +274,6 @@ function renderHeatmap(M) {
       const d = byDate[ds];
       const tok = d ? d.tokens : 0;
       cell.classList.add('lvl-' + level(tok));
-      if (M.showSub && d && d.subTokens) cell.classList.add('sub');
       cell.dataset.tip = d
         ? `<b>${fmtDate(ds, true)}</b><br>${intc(tok)} tokens · ${intc(d.sessions)} sess · ${intc(d.messages)} msg`
           + (d.subTokens ? `<br>${humanTokens(d.subTokens)} from subagents` : '')
@@ -282,6 +285,25 @@ function renderHeatmap(M) {
   const lg = $('#legend'); lg.innerHTML = 'Less';
   for (let i = 0; i <= 4; i++) lg.appendChild(el('span', 'cell' + (i ? ' lvl-' + i : '')));
   lg.appendChild(document.createTextNode('More'));
+}
+
+/* ---- token types -------------------------------------------------------- */
+function renderTypes(M) {
+  const root = $('#types'); root.innerHTML = '';
+  const rows = ['Input', 'Output', 'Cache read', 'Cache write'].map((k, i) => [k, M.types[i]]);
+  if (M.untyped) rows.push(['Not split', M.untyped]);
+  const total = M.tokens || 1, max = Math.max(1, ...rows.map(r => r[1]));
+  for (const [k, v] of rows) {
+    const row = el('div', 'type-row');
+    row.appendChild(el('div', 'name', k));
+    const track = el('div', 'track'), bar = el('div', 'seg-bar');
+    bar.style.width = (100 * v / max) + '%';
+    track.appendChild(bar); row.appendChild(track);
+    row.appendChild(el('div', 'vals', `${humanTokens(v)}<small>${(100 * v / total).toFixed(1)}%</small>`));
+    root.appendChild(row);
+  }
+  $('#types-note').textContent = M.untypedDays
+    ? `Not split: ${M.untypedDays} days whose logs were deleted. Only input + output is known for them, so the real total is higher.` : '';
 }
 
 /* ---- active hours ------------------------------------------------------ */
@@ -318,7 +340,7 @@ function renderBars(M) {
     const d = byDate[date] || { date, tokens: 0 };
     const bar = el('div', 'bar');
     bar.style.height = Math.max(1, scale(d.tokens)) + '%';
-    if (M.showSub && d.subTokens) {
+    if (d.subTokens) {
       const seg = el('span', 'subseg');
       seg.style.height = (100 * d.subTokens / d.tokens) + '%';
       bar.appendChild(seg);
@@ -342,7 +364,7 @@ function fitBars(root, n) {
 function renderAverage(tool, M) {
   const root = $('#avgchart'); root.innerHTML = '';
   if (!M.days.length) { $('#avg-sub').textContent = ''; return; }
-  const tokens = {}; for (const d of DATA[tool].daily) tokens[d.date] = d.tokens;
+  const tokens = {}; for (const d of DATA[tool].daily) tokens[d.date] = dayView(d).tokens;
   const first = DATA[tool].daily[0].date;
   const rows = M.days.map(date => {
     const n = Math.min(7, dayDiff(date, first) + 1);
@@ -362,57 +384,19 @@ function renderAverage(tool, M) {
 }
 
 /* ---- models ------------------------------------------------------------ */
-function modelRow(name, v, maxV, total, detail) {
-  const row = el('div', 'model-row');
-  row.appendChild(el('div', 'name', `${esc(prettyModel(name))}<small>${esc(name)}</small>`));
-  const track = el('div', 'track');
-  if (detail) {
-    const io = detail.in + detail.out || 1;
-    const segIn = el('div', 'seg-in'); segIn.style.width = (100 * detail.in / io) + '%';
-    const segOut = el('div', 'seg-out'); segOut.style.width = (100 * detail.out / io) + '%';
-    track.style.width = Math.max(6, 100 * v / maxV) + '%';
-    track.append(segIn, segOut);
-    track.dataset.tip = `<b>${esc(prettyModel(name))}</b><br>↓ in ${humanTokens(detail.in)} · ↑ out ${humanTokens(detail.out)}<br>cache read ${humanTokens(detail.cacheRead)}`;
-  } else {
-    const bar = el('div', 'seg-bar'); bar.style.width = '100%';
-    track.style.width = Math.max(6, 100 * v / maxV) + '%';
-    track.appendChild(bar);
-  }
-  row.appendChild(track);
-  const pct = total > 0 ? (100 * v / total).toFixed(1) : '0';
-  row.appendChild(el('div', 'vals', `${humanTokens(v)}<small>${pct}% of tokens</small>`));
-  return row;
-}
-
-function renderModels(tool, M) {
+function renderModels(M) {
   const root = $('#model-list'); root.innerHTML = '';
-  const allWindow = state.window === 'all';
-  const detailByModel = {};
-  for (const m of DATA[tool].models) detailByModel[m.model] = m;
-  const entries = Object.entries(M.wd.reduce((acc, d) => {
-    for (const k in d.byModel) acc[k] = (acc[k] || 0) + d.byModel[k];
-    return acc;
-  }, {})).sort((a, b) => b[1] - a[1]);
-  const sub = $('#models-sub');
-  if (allWindow) // static content (no user data) -> innerHTML is safe here
-    sub.innerHTML = 'by tokens (input+output) · all-time · '
-      + '<span class="io-key"><i class="sw-in"></i>in<i class="sw-out"></i>out</span>';
-  else sub.textContent = `by tokens (input+output) · ${windowLabel()}`;
+  $('#models-sub').textContent = `all token types · ${state.subagents ? 'main + subagents' : 'main only'} · ${windowLabel()}`;
+  const entries = Object.entries(M.byModel).sort((a, b) => b[1] - a[1]);
   if (!entries.length) { root.appendChild(el('p', 'panel-sub', 'No model usage in this window.')); return; }
-  const total = entries.reduce((s, [, v]) => s + v, 0);
-  const maxV = entries[0][1];
   for (const [name, v] of entries) {
-    root.appendChild(modelRow(name, v, maxV, total, allWindow ? detailByModel[name] : null));
-  }
-  // subagent models (Claude and All, all-time only — no per-day subagent byModel)
-  if (M.showSub && allWindow && DATA[tool].subagents) {
-    const sub = DATA[tool].subagents;
-    root.appendChild(el('div', 'model-group-label', `Subagents · ${humanTokens(sub.totalTokens)} tokens`));
-    const sTotal = sub.models.reduce((s, m) => s + m.total, 0);
-    const sMax = Math.max(...sub.models.map(m => m.total));
-    for (const m of [...sub.models].sort((a, b) => b.total - a.total)) {
-      root.appendChild(modelRow(m.model, m.total, sMax, sTotal, m));
-    }
+    const row = el('div', 'model-row');
+    row.appendChild(el('div', 'name', `${esc(prettyModel(name))}<small>${esc(name)}</small>`));
+    const track = el('div', 'track'), bar = el('div', 'seg-bar');
+    bar.style.width = Math.max(0.5, 100 * v / entries[0][1]) + '%';
+    track.appendChild(bar); row.appendChild(track);
+    row.appendChild(el('div', 'vals', `${humanTokens(v)}<small>${(100 * v / M.tokens).toFixed(1)}% of tokens</small>`));
+    root.appendChild(row);
   }
 }
 
@@ -421,11 +405,6 @@ const windowLabel = () => ({ all: 'all-time', '365d': 'last 365 days', '30d': 'l
 /* ---- top-level render -------------------------------------------------- */
 function render() {
   const tool = state.tool;
-  // subagent data exists only for Claude, so the toggle hides on Codex
-  const toggle = $('#sub-toggle');
-  if (tool === 'codex') { toggle.hidden = true; state.subagents = false; $('#sub-check').checked = false; }
-  else toggle.hidden = false;
-
   const M = computeMetrics(tool);
   $('#view-overview').hidden = state.view !== 'overview';
   $('#view-models').hidden = state.view !== 'models';
@@ -433,11 +412,12 @@ function render() {
   if (state.view === 'overview') {
     renderTiles(M);
     renderHeatmap(M);
+    renderTypes(M);
     renderHours(tool);
     renderBars(M);
     renderAverage(tool, M);
   } else {
-    renderModels(tool, M);
+    renderModels(M);
   }
   const ov = DATA[tool].overview;
   const fsd = (ov.firstSessionDate || '').slice(0, 10);
@@ -484,8 +464,19 @@ async function boot() {
     $('#combined-total').textContent = 'failed to load stats.json';
     console.error(err); return;
   }
+  for (const t of [DATA.claude, DATA.codex]) for (const d of t.daily) {
+    d.subByModel = {};
+    if (d.use) {
+      d.untyped = d.untypedSub = 0;
+      for (const m in d.subUse) d.subByModel[m] = d.subUse[m].reduce((a, b) => a + b, 0);
+    } else {   // logs deleted before the split was stored: share subagent tokens by model weight
+      d.use = {}; d.subUse = {};
+      d.untyped = d.tokens; d.untypedSub = d.subTokens || 0;
+      for (const m in d.byModel) d.subByModel[m] = d.byModel[m] * d.untypedSub / d.tokens;
+    }
+  }
+  const combined = DATA.claude.overview.totalTokens + DATA.codex.overview.totalTokens;
   DATA.all = combineTools([DATA.claude, DATA.codex]);
-  const combined = DATA.all.overview.totalTokens;
   $('#combined-total').textContent = `${humanTokens(combined)} tokens burned`;
   const g = DATA.generatedAt ? DATA.generatedAt.slice(0, 10) : '';
   $('#generated').textContent = g ? `updated ${fmtDate(g)} ${parseDay(g).getUTCFullYear()}` : '';

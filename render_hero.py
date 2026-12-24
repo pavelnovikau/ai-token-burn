@@ -494,15 +494,15 @@ def render_svg(combined: dict, theme: dict, today: date) -> str:
                 f'<rect x="{px}" y="{ly-9}" width="9" height="9" rx="{rad(2)}" fill="{colors[s["tool"]]}"/>'
             )
             parts.append(_txt(px + 13, ly,
-                              f'{s["tool"]}  {human_tokens(s["tokens"])} · {pct:.0f}%',
-                              11, t["text"]))
+                              f'{s["tool"].split()[0]} {human_tokens(s["tokens"])} {pct:.0f}%',
+                              10, t["text"]))
         else:
             parts.append(
                 f'<rect x="{px+pw-9:.1f}" y="{ly-9}" width="9" height="9" rx="{rad(2)}" fill="{colors[s["tool"]]}"/>'
             )
             parts.append(_txt(px + pw - 13, ly,
-                              f'{s["tool"]}  {human_tokens(s["tokens"])} · {pct:.0f}%',
-                              11, t["text"], anchor="end"))
+                              f'{s["tool"].split()[0]} {human_tokens(s["tokens"])} {pct:.0f}%',
+                              10, t["text"], anchor="end"))
 
     # hottest day callout
     if combined["hottestDate"]:
