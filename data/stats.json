@@ -1,29 +1,29 @@
 {
-  "generatedAt": "2026-12-26T09:00:05Z",
+  "generatedAt": "2026-12-27T09:00:03Z",
   "tzOffsetMinutes": 60,
   "claude": {
     "tool": "claude",
     "overview": {
-      "sessions": 3500,
-      "messages": 2167469,
-      "totalTokens": 146165149996,
-      "activeDays": 236,
+      "sessions": 3511,
+      "messages": 2191088,
+      "totalTokens": 146994246152,
+      "activeDays": 237,
       "peakHour": 10,
       "favoriteModel": "claude-opus-5-5",
       "firstSessionDate": "2026-05-04T08:24:50.499Z",
-      "lastSessionDate": "2026-12-26T04:00:02.764Z",
-      "currentStreak": 161,
-      "longestStreak": 161
+      "lastSessionDate": "2026-12-27T04:00:03.473Z",
+      "currentStreak": 162,
+      "longestStreak": 162
     },
     "models": [
       {
         "model": "claude-opus-5-5",
-        "in": 1807138,
-        "out": 434343488,
-        "cacheRead": 86501339515,
-        "cacheCreation": 2417031311,
-        "total": 89354521452,
-        "pct": 61.1
+        "in": 1807190,
+        "out": 434356907,
+        "cacheRead": 86504444917,
+        "cacheCreation": 2417312005,
+        "total": 89357921019,
+        "pct": 60.8
       },
       {
         "model": "claude-opus-5",
@@ -32,7 +32,7 @@
         "cacheRead": 34091007893,
         "cacheCreation": 536333568,
         "total": 34714801643,
-        "pct": 23.8
+        "pct": 23.6
       },
       {
         "model": "claude-sonnet-5-5",
@@ -54,12 +54,12 @@
       },
       {
         "model": "claude-opus-5-6",
-        "in": 39177,
-        "out": 29778801,
-        "cacheRead": 2745085167,
-        "cacheCreation": 269110870,
-        "total": 3044014015,
-        "pct": 2.1
+        "in": 49559,
+        "out": 36896394,
+        "cacheRead": 3506907854,
+        "cacheCreation": 325856797,
+        "total": 3869710604,
+        "pct": 2.6
       },
       {
         "model": "claude-opus-4-8",
@@ -5165,7 +5165,7 @@
       {
         "date": "2026-11-01",
         "sessions": 13,
-        "messages": 47934,
+        "messages": 47948,
         "subSessions": 21,
         "subMessages": 1228,
         "use": {
@@ -7082,7 +7082,7 @@
       {
         "date": "2026-12-23",
         "sessions": 25,
-        "messages": 22688,
+        "messages": 25738,
         "subSessions": 6,
         "subMessages": 842,
         "use": {
@@ -7152,7 +7152,7 @@
       {
         "date": "2026-12-25",
         "sessions": 14,
-        "messages": 14853,
+        "messages": 19211,
         "subSessions": 6,
         "subMessages": 894,
         "use": {
@@ -7186,22 +7186,22 @@
       },
       {
         "date": "2026-12-26",
-        "sessions": 3,
-        "messages": 1292,
+        "sessions": 12,
+        "messages": 17430,
         "subSessions": 6,
         "subMessages": 833,
         "use": {
           "claude-opus-5-6": [
-            1265,
-            712333,
-            87952707,
-            5702329
+            8323,
+            5954836,
+            605494022,
+            46095370
           ],
           "claude-opus-5-5": [
-            530,
-            196801,
-            38619409,
-            1994057
+            540,
+            199284,
+            39377238,
+            2159264
           ]
         },
         "subUse": {
@@ -7213,11 +7213,39 @@
           ]
         },
         "byModel": {
-          "claude-opus-5-6": 94368634,
-          "claude-opus-5-5": 69137391
+          "claude-opus-5-6": 657552551,
+          "claude-opus-5-5": 70062920
         },
-        "tokens": 163506025,
+        "tokens": 727615471,
         "subTokens": 28326594
+      },
+      {
+        "date": "2026-12-27",
+        "sessions": 2,
+        "messages": 59,
+        "subSessions": 0,
+        "subMessages": 0,
+        "use": {
+          "claude-opus-5-6": [
+            3324,
+            1875090,
+            244281372,
+            16352886
+          ],
+          "claude-opus-5-5": [
+            42,
+            10936,
+            2347573,
+            115487
+          ]
+        },
+        "subUse": {},
+        "byModel": {
+          "claude-opus-5-6": 262512672,
+          "claude-opus-5-5": 2474038
+        },
+        "tokens": 264986710,
+        "subTokens": 0
       }
     ],
     "hourCounts": {
@@ -7225,8 +7253,8 @@
       "7": 113,
       "8": 127,
       "9": 161,
-      "10": 196,
-      "11": 179,
+      "10": 197,
+      "11": 180,
       "12": 136,
       "13": 128,
       "14": 135,
@@ -7239,11 +7267,11 @@
       "21": 190,
       "22": 171,
       "6": 75,
-      "5": 66,
+      "5": 67,
       "23": 168,
       "1": 105,
       "2": 96,
-      "3": 117,
+      "3": 118,
       "4": 61
     }
   },
@@ -7252,7 +7280,7 @@
     "overview": {
       "sessions": 2598,
       "messages": 88562,
-      "totalTokens": 60711513991,
+      "totalTokens": 60910415908,
       "activeDays": 151,
       "peakHour": 23,
       "favoriteModel": "gpt-6.1-sol",
@@ -7269,7 +7297,7 @@
         "cacheRead": 40886366848,
         "cacheCreation": 0,
         "total": 41840554989,
-        "pct": 68.9
+        "pct": 68.7
       },
       {
         "model": "gpt-5.6-sol",
@@ -7278,7 +7306,7 @@
         "cacheRead": 8825582160,
         "cacheCreation": 0,
         "total": 9470792997,
-        "pct": 15.6
+        "pct": 15.5
       },
       {
         "model": "gpt-6-astra",
@@ -7287,16 +7315,16 @@
         "cacheRead": 6325589248,
         "cacheCreation": 0,
         "total": 6528737502,
-        "pct": 10.8
+        "pct": 10.7
       },
       {
         "model": "gpt-6.3-astra",
-        "in": 23411279,
-        "out": 3718326,
-        "cacheRead": 1520093148,
+        "in": 25350354,
+        "out": 4109728,
+        "cacheRead": 1702650092,
         "cacheCreation": 0,
-        "total": 1547222753,
-        "pct": 2.5
+        "total": 1732110174,
+        "pct": 2.8
       },
       {
         "model": "unknown",
@@ -7318,12 +7346,12 @@
       },
       {
         "model": "codex-auto-review",
-        "in": 18112171,
-        "out": 190269,
-        "cacheRead": 129898160,
+        "in": 18806822,
+        "out": 206350,
+        "cacheRead": 143201924,
         "cacheCreation": 0,
-        "total": 148200600,
-        "pct": 0.2
+        "total": 162215096,
+        "pct": 0.3
       },
       {
         "model": "gpt-5.6-terra",
@@ -11072,7 +11100,7 @@
         "sessions": 2,
         "messages": 44,
         "subSessions": 13,
-        "subMessages": 621,
+        "subMessages": 652,
         "use": {
           "gpt-6.3-astra": [
             1219075,
@@ -11106,36 +11134,36 @@
         "date": "2026-12-26",
         "sessions": 0,
         "messages": 0,
-        "subSessions": 1,
-        "subMessages": 52,
+        "subSessions": 7,
+        "subMessages": 331,
         "use": {
           "gpt-6.3-astra": [
-            271885,
-            94739,
-            38179002,
+            1595853,
+            372339,
+            153375195,
             0
           ]
         },
         "subUse": {
           "gpt-6.3-astra": [
-            1742617,
-            298062,
-            145124309,
+            2357724,
+            411864,
+            212485060,
             0
           ],
           "codex-auto-review": [
-            195282,
-            5819,
-            6635759,
+            889933,
+            21900,
+            19939523,
             0
           ]
         },
         "byModel": {
-          "gpt-6.3-astra": 185710614,
-          "codex-auto-review": 6836860
+          "gpt-6.3-astra": 370598035,
+          "codex-auto-review": 20851356
         },
-        "tokens": 192547474,
-        "subTokens": 154001848
+        "tokens": 391449391,
+        "subTokens": 236106004
       }
     ],
     "hourCounts": {
